@@ -4,8 +4,12 @@ Proyek Text Mining (Prodi Sains Data, ITS).
 
 **Sumber data:** ulasan BCA Mobile (Juni 2023 – Mei 2024), Martinus Juan Prasetyo (2024), Mendeley Data, V1,
 [https://data.mendeley.com/datasets/kgr7x9vs9v/1](https://data.mendeley.com/datasets/kgr7x9vs9v/1).
-Lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Data di `data/raw/` adalah data asli tanpa perubahan;
+
+Lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 
+
+Data di `data/raw/` adalah data asli tanpa perubahan;
 data di `data/processed/` adalah hasil pengolahan (preprocessing) oleh kelompok kami.
+
 **Python:** dikembangkan dengan Python 3.12 (Python 3.14 belum disarankan karena sebagian library belum kompatibel).
 
 ## Pembagian tugas & status
