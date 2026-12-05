@@ -1,0 +1,11 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+Sastrawi
+ipykernel
+# Ditambah oleh anggota lain sesuai kebutuhan, mis.:
+# streamlit
+# gensim
+# bertopic
+# sentence-transformers
