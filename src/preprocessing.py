@@ -133,6 +133,8 @@ NEG_EMOJI = set("👎😡😭😤😠🤬😑😞😢😫😩😒🙄😔😖�
 URL_RE = re.compile(r"(https?://\S+|www\.\S+)")
 MENTION_RE = re.compile(r"@\w+")
 MBANKING_RE = re.compile(r"\bm[\s\-\.]?(?:banking|bangking|baking|bankin)\b")
+# "no" = nomor (no hp, no rek, no kartu), KECUALI pada frasa Inggris bermakna negasi (no good, no problem, no komen)
+NO_NEG_RE = re.compile(r"\bno\b\.?\s+(?=(?:good|bad|problem|comment|komen|koment|komentar|ribet|worry|doubt|way|help|more)\b)")
 REDUP_RE = re.compile(r"\b([a-z]{2,})2\b")          # sangat2 -> sangat sangat
 TERIMA_KASIH_RE = re.compile(r"\b(?:terima|trima|terimah|trimah|berterima) kasih\b")
 REPEAT_RE = re.compile(r"(.)\1{2,}")                  # bagusssss -> bagus
@@ -281,6 +283,7 @@ def clean_text(text, emoji_mode="remove"):
     t = EMOJI_RE.sub(" ", t)
     t = URL_RE.sub(" ", t)
     t = MENTION_RE.sub(" ", t)
+    t = NO_NEG_RE.sub("tidak ", t)
     t = MBANKING_RE.sub("mbanking", t)
     t = REDUP_RE.sub(r"\1 \1", t)
     t = t.replace("-", " ").replace("_", " ")

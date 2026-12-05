@@ -397,7 +397,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 599,2024-05-22 01:54:39,1,negatif,"Ini gimana ceritanya dah, kenapa pas bagian verifikasi gagal mulu ya ampun😫 Internet ada, pulsa juga ada, tapi kenapa gagal?!! Perbaikan donk apknya, udh di coba dari kemarin masih gk bisa aja",cerita pas verifikasi gagal ampun internet pulsa gagal perbaiki apknya coba tidak bisa,13,False
 600,2024-05-22 01:19:31,1,negatif,Aplikasi nya sih bagus.. TPI kok saldonya sring berkurang tanpa ada transaksi.,bagus saldo sring berkurang tanpa transaksi,6,False
 601,2024-05-22 00:41:37,5,positif,BCA simpel dan praktis memuaskan pelayanannya ramah personalnya,simpel praktis puas layan ramah personal,6,False
-602,2024-05-21 22:42:10,5,positif,"Ok lah bca membantu sya bangt , no komen poko ny best bangt👌",oke bantu bangt nomor komen poko baik bangt,8,False
+602,2024-05-21 22:42:10,5,positif,"Ok lah bca membantu sya bangt , no komen poko ny best bangt👌",oke bantu bangt tidak komen poko baik bangt,8,False
 603,2024-05-21 18:18:18,2,negatif,"Saya pernah mau buka tabungan di bca secara online,,,, bukan mau hutang,, tapi mau nabung deposito,,, ditolak alasan ktp saya backgrounya biru,,, tapi di bank bni, bri, btpn, mandiri tidak ada masalah... oke oke saja.... Peluang orang sibuk hanya 1x tidak ada ke 2 x,,, gak kenal Bca gak papa,,, alergi sudah dengan nama bca",buka tabungan online bukan hutang nabung deposito tolak alasan ktp backgrounya biru bank bni bri btpn mandiri tidak masalah oke oke peluang orang sibuk tidak tidak kenal tidak papa alergi nama,31,False
 604,2024-05-21 17:48:12,1,negatif,"Msh mending pake brimo drpada ini, dikit2 eror, padahl jaringan data ada, mohon d perbaiki lg, biar gk kaya gini mau buth mendadak gk bisa krna sering eror🙄🙄",msh mending pakai brimo drpada error padahl jaringan data mohon perbaiki biar tidak buth dadak tidak bisa krna error,19,False
 605,2024-05-21 16:56:41,1,negatif,"Apk nya sih bagus tapi kendalanya sekarang enggak bisa transfer lagi lewat m-banking atau apk lagi , agak kecewa sekali",bagus kendala tidak bisa transfer kecewa,6,False
@@ -841,7 +841,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 1229,2024-05-09 19:57:49,2,negatif,Coba di perbaiki lagi Susah untuk masuk.,coba perbaiki susah masuk,4,False
 1230,2024-05-09 19:51:32,5,positif,Josss mudah dan cepat,jos mudah cepat,3,False
 1231,2024-05-09 17:55:13,1,negatif,Susah kali verif wajah nya lah,susah verifikasi wajah,3,False
-1232,2024-05-09 16:44:33,5,positif,No Koment,nomor koment,2,False
+1232,2024-05-09 16:44:33,5,positif,No Koment,tidak koment,2,False
 1233,2024-05-09 15:53:32,5,positif,Aplikasi nya bagus bangeut,bagus bangeut,2,False
 1234,2024-05-09 15:40:26,1,negatif,Saya mau masuk ke akun saya kenapa gak bisa,masuk akun tidak bisa,4,False
 1236,2024-05-09 15:08:53,5,positif,Saya blm memahami tentang be_ngking tolong beri tahu tentang aplikasi ini,belum paham ngking tolong beri tahu,6,False
@@ -1101,7 +1101,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 1586,2024-05-04 11:28:09,5,positif,Mantap jadi peraktis trimakasih bca,mantap peraktis terimakasih,3,False
 1588,2024-05-04 09:54:52,5,positif,Pokonya good weh,bagus weh,2,False
 1589,2024-05-04 09:53:39,5,positif,Ok la,oke la,2,False
-1591,2024-05-04 09:23:28,5,positif,"Aplikasi,cepat saatt...sett..no ribet 👍👍",cepat saatt sett nomor ribet,5,False
+1591,2024-05-04 09:23:28,5,positif,"Aplikasi,cepat saatt...sett..no ribet 👍👍",cepat saatt sett tidak ribet,5,False
 1593,2024-05-04 09:06:31,1,negatif,"Udh seharian login dari pulsa 20.000 sampe sisa 6000 ga bisa login login selalu muncul tulisan ""transaksi tidak dapat di proses"" setidaknya kasih keterangan penyebabnya apa.",login pulsa sisa tidak bisa login login muncul tulis transaksi tidak proses kasih keterangan,14,False
 1594,2024-05-04 09:03:12,1,negatif,Saat verifikasi wajah selalu gagal padahal saya sudah mengikuti panduan dalam aplikasi,verifikasi wajah gagal ikut pandu,5,False
 1597,2024-05-04 07:28:41,1,negatif,"Aplikasi goblog jaringan bagus tapi"" muter"" terus kaya gangsing, aneh nya jaringangn bagus tapi pas buka bca mobile jaring jadi jelek, saya kirim sms udh abis kali 5rb mah tapi masih aja muter"" goblog banggtt aplikasi.",goblog jaringan bagus muter gangsing aneh jaringangn bagus pas buka jaring jelek kirim sms habis ribu muter goblog banggtt,19,False
@@ -1306,7 +1306,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 1880,2024-04-28 11:14:41,1,negatif,Verifikasi otp tapi gak dikasih kasih mau nunggu sampai kapan udah bolak balik minta OTP,verifikasi otp tidak beri kasih tunggu bolak balik minta otp,10,False
 1881,2024-04-28 09:22:14,5,positif,"amplikasi yang sangat membantu sekali, mempermudah",amplikasi bantu mudah,3,False
 1882,2024-04-28 08:48:07,1,negatif,"Uang hilang disuruh telfon sana sini, instal app dan blablabla, ujungnya juga dibantu aja tapi dana tidak kembali dengan alasan kami tidak bisa melacak, lah gunanya bank buat apa boss kalau ujungnya hilang dan di kantor gabisa lacak juga. Disuruh nunggu dan ujungnya telfon masuk dikira konfirmasi tentang dana saya ternyata ansuransi yang menandakan data saya disebar. Yang pakai bank ini hati"" Ya, saya sudah 2x hilang dan tidak kecil nominalnya.",uang hilang suruh telfon install blablabla ujung bantu dana tidak kembali alasan tidak bisa lacak guna bank boss ujung hilang kantor tidak bisa lacak suruh tunggu ujung telfon masuk kira konfirmasi dana ansuransi tanda data sebar pakai bank hati hilang tidak kecil nominal,43,False
-1883,2024-04-28 08:30:32,5,positif,"Mantap, aplikasi yang sangat baik di jaman sekarang, no ribet",mantap baik jaman nomor ribet,5,False
+1883,2024-04-28 08:30:32,5,positif,"Mantap, aplikasi yang sangat baik di jaman sekarang, no ribet",mantap baik jaman tidak ribet,5,False
 1885,2024-04-28 07:39:39,4,positif,Apk sudah lumayan bagus Cuma kadang suka tidak bisa transfer padahal sinyal bagus,lumayan bagus suka tidak bisa transfer sinyal bagus,8,False
 1886,2024-04-28 07:30:54,3,netral,Kenapa sekarang harus verifikasi datA sih..biasa di uninstal dan downlod lagi tetap bisa..ni dh brp kali verifikasi..gagal2 trus,harus verifikasi data biasa uninstall downlod tetap bisa dh brp verifikasi gagal gagal,13,False
 1889,2024-04-28 04:55:53,1,negatif,"Mau buka mbanking gabisa Karana otp gapernah dikirim, cuman ngabisin pulsa aja",buka tidak bisa karana otp gapernah kirim habis pulsa,9,False
@@ -1413,7 +1413,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 2019,2024-04-26 12:32:09,1,negatif,Makin bosok wat top up error trus...kamprettt,bosok wat top up error kampret,6,False
 2020,2024-04-26 12:31:33,1,negatif,makin lama makin aneh mau kirim virtual account malah nggak bisa di gunain padahal indikator hijau,lama aneh kirim virtual account tidak bisa gunain indikator hijau,10,False
 2021,2024-04-26 12:29:38,5,positif,"Sudah bagus, tingkatkan lagi",bagus tingkat,2,False
-2022,2024-04-26 12:29:37,5,positif,No komen sangat bermanfaat terimah kasih kepada apk bca Mobile ☺sukses selalu buat apak ini,nomor komen manfaat terimakasih kepada sukses apak,7,False
+2022,2024-04-26 12:29:37,5,positif,No komen sangat bermanfaat terimah kasih kepada apk bca Mobile ☺sukses selalu buat apak ini,tidak komen manfaat terimakasih kepada sukses apak,7,False
 2023,2024-04-26 12:26:17,1,negatif,Bikin susah setelah di update malah terkendala transaksi.klo team IT nya belum siap upduet mendingan tidur aja. Bikin susah orang aja,susah update kendala transaksi team belum siap upduet mending tidur susah orang,12,False
 2024,2024-04-26 12:19:54,4,positif,BCA virtual account kok gak bisa TF???,virtual account tidak bisa transfer,5,False
 2025,2024-04-26 12:12:50,4,positif,Kenapa virtual account ke gopay tidak bisa ?,virtual account gopay tidak bisa,5,False
@@ -2312,7 +2312,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 3303,2024-03-27 14:59:41,5,positif,Sangat memudahkan proses transaksi antar Bank,mudah proses transaksi antar bank,5,False
 3304,2024-03-27 14:36:10,1,negatif,"Cardles beberapa hari eror mulu,, susahyang kaga punya atm",cardles error susahyang tidak atm,5,False
 3305,2024-03-27 14:02:57,1,negatif,Kenapa tidak bisa verifikasi diri dan harus datang ke bank. Kan ribet jadinya. Dah berkali kali nyoba daftar sampai pulsa habis tetep gagal,tidak bisa verifikasi diri harus datang bank ribet coba daftar pulsa habis tetap gagal,14,False
-3308,2024-03-27 12:26:53,5,positif,No komen,nomor komen,2,False
+3308,2024-03-27 12:26:53,5,positif,No komen,tidak komen,2,False
 3310,2024-03-27 11:33:19,3,netral,"Transaksi cpt, cuma kok skrg sedikit ada kendala transaksi gagal tpi saldo berkurang y🤦",transaksi cpt kendala transaksi gagal saldo berkurang,7,False
 3311,2024-03-27 10:37:20,1,negatif,Perusahaan tempat saya bekerja harus memakai rekening BCA tapi untuk aktivasi BCA mobile aduh gagal terus... Aplikasi perbankan paling sial. Ini aplikasi buruk tidak berguna sama sekali. Harus ke kantor cabang terus. Padahal daerah saya cuma ada satu kantor cabang itu ada di Ibukota. Nasib yang jauh dari ibukota.,perusahaan tempat kerja harus pakai rekening aktivasi aduh gagal perbankan sial buruk tidak berguna harus kantor cabang daerah satu kantor cabang ibukota nasib jauh ibukota,25,False
 3312,2024-03-27 10:29:48,1,negatif,"Aplikasi taig, ngabisin waktu doang",taig habis,2,False
@@ -2668,7 +2668,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 3805,2024-03-17 14:45:57,1,negatif,"Ini aplikasi mbanking terjelek yg pernah saya pakai, sudah dua kali tiba-tiba minta verifikasi dan tidak bisa di setting, harus ke kantor cabang. Payah",jelek pakai dua tiba tiba minta verifikasi tidak bisa setting harus kantor cabang payah,14,False
 3807,2024-03-17 14:17:51,1,negatif,GAJELAS ! PEMBARUAN TERUS KAGA KELAR KELAR,tidak jelas update tidak kelar kelar,6,False
 3810,2024-03-17 13:59:25,5,positif,cepat dan istimewa,cepat istimewa,2,False
-3812,2024-03-17 13:46:17,1,negatif,"Aneh,,, ga jelas.. tiba"" kluar sendiri.. padahal tranksaksi blm selesai.. trs cek di rawayat tf ga ada .. tp di mutasi rekening ada.. hmmm, jadi was"" mau transfer pake m-banking BCA nih... Masih bagusan platform"" lain menurutku No ribet.. ini makin lama makin ga bener, klo bisa di perbaikin boss... Itu aja saran saya..",aneh tidak jelas tiba kluar sendiri tranksaksi belum selesai cek rawayat transfer tidak mutasi rekening hm transfer pakai bagus platform turut nomor ribet lama tidak benar bisa perbaikin boss saran,30,False
+3812,2024-03-17 13:46:17,1,negatif,"Aneh,,, ga jelas.. tiba"" kluar sendiri.. padahal tranksaksi blm selesai.. trs cek di rawayat tf ga ada .. tp di mutasi rekening ada.. hmmm, jadi was"" mau transfer pake m-banking BCA nih... Masih bagusan platform"" lain menurutku No ribet.. ini makin lama makin ga bener, klo bisa di perbaikin boss... Itu aja saran saya..",aneh tidak jelas tiba kluar sendiri tranksaksi belum selesai cek rawayat transfer tidak mutasi rekening hm transfer pakai bagus platform turut tidak ribet lama tidak benar bisa perbaikin boss saran,30,False
 3814,2024-03-17 13:30:24,1,negatif,jadi susah transaksi gimana solusinya,susah transaksi solusi,3,False
 3815,2024-03-17 13:27:36,1,negatif,Udah ga bagus bca ya? Pantes aja pending nya berhari hari,tidak bagus pantes pending,4,False
 3816,2024-03-17 13:27:35,5,positif,Kebanggan semua orang,banggan orang,2,False
@@ -3453,7 +3453,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 4791,2024-03-13 04:34:03,5,positif,Mantap pelayanannya,mantap layan,2,False
 4793,2024-03-13 04:13:32,5,positif,Tolong lah ko di hp samsung j5 m.benking ga bisa di aplot poto,tolong handphone samsung benking tidak bisa aplot poto,8,False
 4794,2024-03-13 04:03:54,1,negatif,"ko skrg susah mau masuk mbca y...verifikasi fto y ga jd""",susah masuk verifikasi fto tidak,5,False
-4796,2024-03-13 03:53:22,1,negatif,"Apl ini sebagai alat yg di Andal kan untuk Aktivasi-Aktivasi, tapi Sangat Kurang Friendly_melelahkan, SUSAH LOG In nyah. Verifikasi SMS udah mengulang tetap tidak... Klo mo bilang di evaluasi kinerjanya bla. Bla. Bla.. Hadew udah nggak pass lagh perusahaan sebesar begini.. Tapi yah udah dehhh, No Good deh Apl ini yah??",alat andal aktivasi aktivasi kurang friendly lelah susah login nyah verifikasi sms ulang tetap tidak mo bilang evaluasi kerja bla bla bla hadew tidak pass lagh perusahaan besar nomor bagus,30,False
+4796,2024-03-13 03:53:22,1,negatif,"Apl ini sebagai alat yg di Andal kan untuk Aktivasi-Aktivasi, tapi Sangat Kurang Friendly_melelahkan, SUSAH LOG In nyah. Verifikasi SMS udah mengulang tetap tidak... Klo mo bilang di evaluasi kinerjanya bla. Bla. Bla.. Hadew udah nggak pass lagh perusahaan sebesar begini.. Tapi yah udah dehhh, No Good deh Apl ini yah??",alat andal aktivasi aktivasi kurang friendly lelah susah login nyah verifikasi sms ulang tetap tidak mo bilang evaluasi kerja bla bla bla hadew tidak pass lagh perusahaan besar tidak bagus,30,False
 4797,2024-03-13 03:35:14,5,positif,Selama sy menggunakan baik blm ada kendala,guna baik belum kendala,4,False
 4798,2024-03-13 03:23:32,1,negatif,"Ini kenapa ya wkt mau verifikasi, ada disuruh ngirim no otp yg dikirim lewat sms tp udh berkali"" mencet kirim ulang gak ada dikirim no nya sama sekali. Padahal no hp nya sudah benar",wkt verifikasi suruh kirim nomor otp kirim sms mencet kirim ulang tidak kirim nomor nomor handphone benar,17,False
 4799,2024-03-13 03:09:19,5,positif,sangat bagus da membantu,bagus da bantu,3,False
@@ -4462,7 +4462,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 6163,2024-02-16 13:25:04,5,positif,"Antipasi kejahatan siber Verifikasi What You have contohnya adalah verifikasi kartu ATM, KTP asli, fisik pemilik rekening, sedangkan verifikasi What You Know  yaitu  berupa User ID, password, PIN persetujuan transaksi, dan kode OTP.",antipasi jahat siber verifikasi what contoh verifikasi kartu atm ktp asli fisik milik rekening verifikasi what know upa user id password pin setuju transaksi kode otp,26,False
 6164,2024-02-16 12:43:11,1,negatif,"Indikator merah terus, sinyal padahal bagus,,, tolong la pihak bca di perbaiki sistem kalian",indikator merah sinyal bagus tolong la pihak perbaiki sistem,9,False
 6165,2024-02-16 12:08:14,1,negatif,Ini gimana kode Verifikasi yang di kirim melalui sms kok ga ada terus sihh,kode verifikasi kirim sms tidak sihh,6,False
-6166,2024-02-16 11:47:51,5,positif,"No more caption. Just ""terbaik"" udah gitu aja deh :)",nomor more caption baik,4,False
+6166,2024-02-16 11:47:51,5,positif,"No more caption. Just ""terbaik"" udah gitu aja deh :)",tidak more caption baik,4,False
 6167,2024-02-16 11:36:56,5,positif,Selamat malam..tolong buat BCA menu biar terlihat lebih soft gimana dirubah tampilan nya biar enak diliat biar fresss,selamat malam tolong menu biar lihat soft rubah tampil biar enak liat biar fres,14,False
 6168,2024-02-16 11:33:21,5,positif,Merasa terbantu dgn aplikasi nya..mudah dan cepat..klo bisa dpermudah lagi peporma jaringan ke daerah kami klo ad mendung suka terganggu jaringan nya.. Trimaksih BCA mobile sucea sll,rasa bantu mudah cepat bisa dpermudah peporma jaringan daerah ad mendung suka ganggu jaringan trimaksih sucea sll,17,False
 6169,2024-02-16 11:31:37,5,positif,"Sangat membantu, terima kasih BCA mobile",bantu terimakasih,2,True
@@ -6090,7 +6090,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 8462,2024-01-07 18:34:34,1,negatif,"aplikasinya eror , ngga pernah berhasil verifikasi wajah , tolong dong di perbaiki lgi aplikasi m-banking nya",error tidak berhasil verifikasi wajah tolong perbaiki,7,False
 8463,2024-01-07 18:03:38,5,positif,salamat bergabung,salamat gabung,2,False
 8464,2024-01-07 17:57:42,1,negatif,"Ribet, ngabisin pulsa....mau login pindah hp aja susah",ribet habis pulsa login pindah handphone susah,7,False
-8466,2024-01-07 16:37:24,5,positif,No komen,nomor komen,2,True
+8466,2024-01-07 16:37:24,5,positif,No komen,tidak komen,2,True
 8468,2024-01-07 16:26:52,2,negatif,Waduh massa biaya admin nya naik.... Tapi tampilan BCA bangking belum ada update terbaru,waduh massa biaya naik tampil belum update baru,8,False
 8470,2024-01-07 15:43:49,1,negatif,Masa sdh dipotong 10.000 dipotong lagi 25.000,masa potong potong,3,False
 8472,2024-01-07 14:46:32,1,negatif,"Nggk jelas nih aplikasi , mau login verifikasi wajah doang pdahal, gagal mulu!!",tidak jelas login verifikasi wajah gagal,6,False
@@ -9493,7 +9493,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 13381,2023-11-02 12:42:08,1,negatif,"Tiba tiba ndak bisa akses, padahal sudah login. Tiba tiba dikembalikan ke menu awal. Coba install ulang ternyata harus masukkan kode yg mana harus bayar pulsa. Harus banget ya pakai pulsa? Gak bisa pakai email aja?",tiba tiba tidak bisa akses login tiba tiba kembali menu awal coba install ulang harus masukkan kode harus bayar pulsa harus pakai pulsa tidak bisa pakai email,27,False
 13382,2023-11-02 12:35:27,2,negatif,"Saya mau verifikasi diri, tapi tidak bisa bisa",verifikasi diri tidak bisa bisa,5,False
 13383,2023-11-02 12:30:50,5,positif,"Mohon direspon,semalem udah bisa saya pake.tapi pas saya masuk aplikasi,kan harus masuki 6 digit kode akses yg kombinasi huruf dan angka.udah masuk,tapi langsung ada tulisan ""unable to authenticate your identity"" itu kenapa yaaa,mohon segera dijawab.terimakasih",mohon direspon semalem bisa pakai pas masuk harus masuk digit kode akses kombinasi huruf angka masuk langsung tulis unable authenticate identity mohon segera jawab terimakasih,25,False
-13384,2023-11-02 12:19:28,1,negatif,"Terlalu ribet untuk keamananya terutama verifikasi wajah sudah pas pun sesuai rull tapi tetap gagal, dan jika harus gagal sampai 3x berturut-turut harus telpon berbayar atau datangi kantor bca terdekat, ribet ruwet tur bertele tele, dan jam kerja layananpun terbatas, BCA terkenal mahal dalam segala administrasi di banding yang lain, bank kelas pamor keatas tidak untuk menengah ke bawah mending pakai bank virtual E-wallet no ribet ribet no admin mahal satu kata lagi yang cocok yahudi",ribet keamananya verifikasi wajah pas sesuai rull tetap gagal harus gagal turut turut harus telepon bayar datang kantor dekat ribet ruwet tur tele tele jam kerja layan batas kenal mahal segala administrasi banding bank kelas pamor atas tidak tengah bawah mending pakai bank virtual wallet nomor ribet ribet nomor mahal satu kata cocok yahudi,54,False
+13384,2023-11-02 12:19:28,1,negatif,"Terlalu ribet untuk keamananya terutama verifikasi wajah sudah pas pun sesuai rull tapi tetap gagal, dan jika harus gagal sampai 3x berturut-turut harus telpon berbayar atau datangi kantor bca terdekat, ribet ruwet tur bertele tele, dan jam kerja layananpun terbatas, BCA terkenal mahal dalam segala administrasi di banding yang lain, bank kelas pamor keatas tidak untuk menengah ke bawah mending pakai bank virtual E-wallet no ribet ribet no admin mahal satu kata lagi yang cocok yahudi",ribet keamananya verifikasi wajah pas sesuai rull tetap gagal harus gagal turut turut harus telepon bayar datang kantor dekat ribet ruwet tur tele tele jam kerja layan batas kenal mahal segala administrasi banding bank kelas pamor atas tidak tengah bawah mending pakai bank virtual wallet tidak ribet ribet nomor mahal satu kata cocok yahudi,54,False
 13387,2023-11-02 11:46:30,2,negatif,Always Red Light gilaa 😔😔😔,always red light gilaa,4,False
 13389,2023-11-02 11:42:06,1,negatif,"Knapa akun mBanking gak bisa di pindah ke HP lain ? jika HP utama hilang, rusak, terjual, gimana caranya ?",akun tidak bisa pindah handphone handphone utama hilang rusak jual cara,11,False
 13390,2023-11-02 11:34:04,1,negatif,Kok sekarang setiap mau transaksi harus verifikasi muka? Makin kesini malah makin ribet bukanya makin mudah,transaksi harus verifikasi muka kesini ribet buka mudah,8,False
@@ -9928,7 +9928,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 13968,2023-10-26 05:53:28,1,negatif,"Verifikasi wajah gagal terus.. jangan jawab bla bla bla. Semua udah dilakuin. Lebih baik ditambah lagi deh untuk verifikasinya, misalnya sidik jari atau apa. Ga berpatok pada verifikasi wajah aja. Iya kalo verifikasinya mudah, ini gagal gagal terus.",verifikasi wajah gagal jangan jawab bla bla bla dilakuin baik tambah verifikasi misal sidik jari tidak patok verifikasi wajah verifikasi mudah gagal gagal,23,False
 13970,2023-10-26 05:00:25,5,positif,mudah aman dan cepat,mudah aman cepat,3,True
 13971,2023-10-26 04:46:55,2,negatif,di sini siang posisi di luar ngk bisa juga..scan..,siang posisi luar tidak bisa scan,6,False
-13973,2023-10-26 04:15:37,5,positif,Dengan bca mobile jadi lebih praktis tf tanpa harus ke atm..no ribet jos lah,praktis transfer tanpa harus atm nomor ribet jos,8,False
+13973,2023-10-26 04:15:37,5,positif,Dengan bca mobile jadi lebih praktis tf tanpa harus ke atm..no ribet jos lah,praktis transfer tanpa harus atm tidak ribet jos,8,False
 13975,2023-10-26 04:06:03,5,positif,"Aplikasi sangat bagus, mempermudah dalam segala macam transaksi.",bagus mudah segala macam transaksi,5,False
 13976,2023-10-26 04:04:08,1,negatif,Tolong dong di perbaiki saya mau masuk e-bengking susah banget NUnggu lampu hijau nya . Tetep aja di ulang ulang mulu tetap biru Parah gagal terus . Percuma di perbarui juga,tolong perbaiki masuk bengking susah tunggu lampu hijau tetap ulang ulang tetap biru parah gagal percuma update,17,False
 13977,2023-10-26 03:58:02,5,positif,Mudah dan membantu,mudah bantu,2,True
@@ -9953,7 +9953,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 14003,2023-10-25 16:00:12,3,netral,Akan lebih baik jika BCA menambahkan fitur share transaksi supaya tidak harus Screenshot setio kli ingin menunjukkan bukti pembayaran.,baik tambah fitur share transaksi tidak harus screenshot setio kli tunjuk bukti bayar,13,False
 14005,2023-10-25 15:46:19,5,positif,Thanks sangat membantu sekali,terimakasih bantu,2,True
 14006,2023-10-25 15:25:03,1,negatif,"Lampu indikator merah,susah masuk,cara udh di coba, restart,mode kapal,matikan hp,,tp tetap saja GK bs,,cb tolong solusinya gimana?",lampu indikator merah susah masuk cara coba restart mode kapal mati handphone tetap tidak bisa cb tolong solusi,18,False
-14008,2023-10-25 14:56:44,5,positif,no komen,nomor komen,2,True
+14008,2023-10-25 14:56:44,5,positif,no komen,tidak komen,2,True
 14009,2023-10-25 12:49:43,1,negatif,"Sangat kecewa mau login aja hrus verifikasi data diri dlu, gra"" Pindah hp sekarang tmbh ribet mna gk di setujui lg ps udah foto kamera Makain kesini mlah tambah jelek",kecewa login hrus verifikasi data diri gra pindah handphone tmbh ribet mna tidak setuju ps foto kamera makain kesini mlah tambah jelek,22,False
 14010,2023-10-25 12:39:02,4,positif,"Mohon penjelasannya pada saat mau transfer antar bang muncul notif ( aplikasi terhenti, info aplikasi, tutup aplikasi)",mohon jelas transfer antar bang muncul notifikasi henti info tutup,10,False
 14011,2023-10-25 12:33:51,1,negatif,"Aplikasi sampah , verifikasi ulang selalu gagal sms terkirim tapi tetep gabisa , sampek habis pulsa",sampah verifikasi ulang gagal sms kirim tetap tidak bisa sampek habis pulsa,12,False
@@ -10221,7 +10221,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 14390,2023-10-20 10:34:34,4,positif,Ko saya tidak bisa masuk ke akun BCA mobile saya knpa iya..,tidak bisa masuk akun,4,False
 14391,2023-10-20 10:29:35,2,negatif,"Sudah bagus Tapi tolong di perbaiki sistem biometrik yang ketika pendaftaran ulang saat membuka di perangkat yang lain, gagal terus dan sangat meresahkan ketika mengggunakan kembali. Bosan kalo terjadi hal yang seperti ini terus. Semoga di dengar saran nya Terimakasih",bagus tolong perbaiki sistem biometrik daftar ulang buka perangkat gagal resah mengunakan kembali bosan hal dengar saran terimakasih,18,False
 14392,2023-10-20 10:07:05,4,positif,Er'fx'xrsnest tpcpccc 6crpccçfccccf firefox x' fx$$5=//-/,er fx xrsnest tpcpc crpcc fcf firefox fx,8,False
-14394,2023-10-20 09:57:27,5,positif,OK..no problem ..!!,oke nomor problem,3,False
+14394,2023-10-20 09:57:27,5,positif,OK..no problem ..!!,oke tidak problem,3,False
 14396,2023-10-20 09:06:05,5,positif,Meski UI nya outdated dan kurang menarik Tapi Tetap Simple Dan Efisien,meski ui outdated kurang tarik tetap simpel efisien,8,False
 14397,2023-10-20 08:40:46,5,positif,"Aplikasi dari bank BCA dengan fitur yang cepat, dan nyaman digunakan",bank fitur cepat nyaman guna,5,False
 14398,2023-10-20 08:37:31,2,negatif,kecewa gak bsa verifikasi,kecewa tidak bisa verifikasi,4,False
@@ -10552,7 +10552,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 14906,2023-10-11 11:29:26,5,positif,Kak knp skrng bca mobile q gak bisa di buka yah ka..dg tulisan data tdk sesuai trus di suruh ferifikasi lewat menu about itu gimana yah,tidak bisa buka ka tulis data tidak sesuai suruh ferifikasi menu about,12,False
 14907,2023-10-11 10:50:10,5,positif,Sangat baik pelayananya,baik pelayananya,2,False
 14908,2023-10-11 10:07:20,1,negatif,Kapok bca customer service nya keterlaluan mau di cek boleh nomor laporan gw,kapok customer service cek boleh nomor lapor,7,False
-14909,2023-10-11 09:36:16,5,positif,No Koment,nomor koment,2,True
+14909,2023-10-11 09:36:16,5,positif,No Koment,tidak koment,2,True
 14912,2023-10-11 08:30:44,5,positif,Aplikasi mobile terbaik si.....lumayan lengkap,baik lumayan lengkap,3,False
 14914,2023-10-11 08:11:07,2,negatif,Kenapa KTP saya GX bisa kebaca sama mesin Digital pencetak kartu ATM,ktp gx bisa baca mesin digital cetak kartu atm,9,False
 14915,2023-10-11 08:08:24,5,positif,Ini kenapa dah aplikasi gak bisa di perbarui mulu. Padahal udah 100% perbarui tiba tiba gagal padahal jaringan stabil ruang penyimpanan juga cukup. Terus gak bisa transfer ke rekening lain sama gak bisa di gunain m-commerce nya. Tolong di perbaiki lagi ya kedepannya,tidak bisa update update tiba tiba gagal jaringan stabil ruang simpan tidak bisa transfer rekening tidak bisa gunain commerce tolong perbaiki depan,22,False
@@ -11427,7 +11427,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 16127,2023-09-27 06:52:10,1,negatif,"Kapok pake bca. Tarik tunai uang gak keluar, laporan ke bank di suruh nelp halo bca. Sedangkan halo bca sulit di hubungi selalu beralasan sedang melayani nasabah lain..",kapok pakai tarik tunai uang tidak keluar lapor bank suruh nelp sulit hubung alas layan nasabah,16,False
 16128,2023-09-27 06:20:27,1,negatif,Sangat di sayangkan di kala tarik tunai uang tdk keluar dari ATM namun saldo terpotong..menghubungi Halo BCA pulsa pun luar biasa terpotong ...20 rb an pulsa terpotong utk menghubungi Halo BCA.... Sangat di sayangkan ..tdk semua org yg mengambil uang/memiliki rek BCA itu org kaya..,sayang kala tarik tunai uang tidak keluar atm saldo potong hubung pulsa luar biasa potong ribu pulsa potong hubung sayang tidak orang ambil uang milik rekening orang,27,False
 16131,2023-09-27 05:27:49,1,negatif,"Ga bisa dibuka mentok verifikasi no kartu terus,sampai pulsa habis karena kepotong biaya SMS Padahal sinyal bagus kartu SIM di slot 1 Tolong diperbaiki",tidak bisa buka mentok verifikasi nomor kartu pulsa habis potong biaya sms sinyal bagus kartu sim slot tolong perbaiki,19,False
-16132,2023-09-27 05:13:46,3,netral,No komentar,nomor komentar,2,False
+16132,2023-09-27 05:13:46,3,netral,No komentar,tidak komentar,2,False
 16135,2023-09-27 04:42:02,5,positif,Sangat bagus layananx,bagus layananx,2,False
 16136,2023-09-27 04:40:07,1,negatif,"Tolong untuk Business Analyst dibantu developernya enhance untuk liveness verifikasi wajah atau ganti flow aja udah pake OTP atau apa gitu, selalu gagal dan merepotkan harus hubungi CS, CS pun sibuk padahal sudah sekali terhubung dan katanya akan dihubungi lagi untuk dibantu verif tapi lama sekali. Ini hp saya baru lho jelas kameranya lebih tajam -_- masa ga ada sekali aja nyangkut response berhasil gitu. Gagal maning gagal maning, pulsa maning pulsa maning",tolong business analyst bantu developer enhance liveness verifikasi wajah ganti flow pakai otp gagal repot harus hubung customer service customer service sibuk hubung kata hubung bantu verifikasi lama handphone baru jelas kamera tajam masa tidak nyangkut response berhasil gagal maning gagal maning pulsa maning pulsa maning,46,False
 16138,2023-09-27 04:00:13,1,negatif,"Aktivasi finansial sengaja di perlambat bgt, sampai abis pulsa . Pertanyaan muter muter gak jelas.",aktivasi finansial sengaja lambat habis pulsa tanya muter muter tidak jelas,11,False
@@ -12471,7 +12471,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 17682,2023-09-19 04:30:09,5,positif,Dangat membantu dlm bertransaksi dlm era seperti saat ini...salut dan tetap berikan yg terbaik kpd nasabahmu BCA ...,dangat bantu transaksi era salut tetap beri baik kpd nasabah,10,False
 17684,2023-09-19 04:28:45,5,positif,Knapa GA BISA DI UPDATE YAH ????,tidak bisa update,3,True
 17686,2023-09-19 04:22:45,1,negatif,Apdet selalu gagal muter terus.,apdet gagal muter,3,False
-17687,2023-09-19 04:21:49,5,positif,BCA Mobile memudahkan dalam segala hal..No Ribet Ribet,mudah segala hal nomor ribet ribet,6,False
+17687,2023-09-19 04:21:49,5,positif,BCA Mobile memudahkan dalam segala hal..No Ribet Ribet,mudah segala hal tidak ribet ribet,6,False
 17688,2023-09-19 04:20:18,5,positif,Bagus dan lancar,bagus lancar,2,True
 17692,2023-09-19 04:15:56,1,negatif,Selalu terputus..tdk bs di gunakan,putus tidak bisa guna,4,False
 17693,2023-09-19 04:10:45,5,positif,Pelayanan dan informasinya cepat,layan informasi cepat,3,False
@@ -14588,7 +14588,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 20805,2023-08-07 12:19:43,2,negatif,Up date apl nya tertunda tetus.... Kacau..,up date tunda tetus kacau,5,False
 20808,2023-08-07 12:02:03,5,positif,Transaksi menjadi lebih mudah dan cepat.,transaksi mudah cepat,3,False
 20809,2023-08-07 11:49:09,5,positif,Mantap gan,mantap gan,2,True
-20810,2023-08-07 11:36:15,5,positif,No komen sangat mempermudah..untuk pitur bisnis gak perlu cari mesin ATM,nomor komen mudah pitur bisnis tidak perlu cari mesin atm,10,False
+20810,2023-08-07 11:36:15,5,positif,No komen sangat mempermudah..untuk pitur bisnis gak perlu cari mesin ATM,tidak komen mudah pitur bisnis tidak perlu cari mesin atm,10,False
 20811,2023-08-07 11:36:12,5,positif,Bagus sekali mantap,bagus mantap,2,True
 20815,2023-08-07 11:11:24,1,negatif,Vermuk gagal mlu update macam apa ini payah bgt,verifikasi muka gagal mlu update macam payah,7,False
 20818,2023-08-07 10:31:51,5,positif,Edit : it's good application:),edit bagus application,3,False
@@ -17016,7 +17016,7 @@ doc_id,at,score,sentiment,content,text_clean,n_tokens,is_duplicate
 24391,2023-06-27 04:00:54,4,positif,"Baguss, ijin menyampaikan saran klo bisa pas ada uang masuk atau keluar tolong munculin notifikasi di HP dong kak dan tmbhin notifikasi lewat email kalau ada riwayat uang masuk atau keluar. Trmksh",baguss ijin saran bisa pas uang masuk keluar tolong munculin notifikasi handphone tmbhin notifikasi email riwayat uang masuk keluar trmksh,20,False
 24392,2023-06-27 03:59:12,1,negatif,"Transfer ke BLU BY BCA masa kena admin ,pdhal sesama BCA ,Parah",transfer blu masa kena parah,5,False
 24393,2023-06-27 03:41:11,5,positif,Very Nice & Recommended,bagus recommended,2,False
-24395,2023-06-27 03:21:00,5,positif,"Bca memang the best...saya pengaduan ATM ke blokir, sy sedang duduk dihampiri petugas BCA...langs dengan sopan membantu keluhan kita. No antri...no ribet..kilat nggak sampai 5 menit. Gercep dr security maupun pegai2 nya. Terimakasih BCA semoga sukses selalu. ❤️❤️",baik adu atm blokir duduk hampir tugas langs sopan bantu keluh nomor antri nomor ribet kilat tidak menit gercep security maupun gai gai terimakasih sukses,25,False
+24395,2023-06-27 03:21:00,5,positif,"Bca memang the best...saya pengaduan ATM ke blokir, sy sedang duduk dihampiri petugas BCA...langs dengan sopan membantu keluhan kita. No antri...no ribet..kilat nggak sampai 5 menit. Gercep dr security maupun pegai2 nya. Terimakasih BCA semoga sukses selalu. ❤️❤️",baik adu atm blokir duduk hampir tugas langs sopan bantu keluh nomor antri tidak ribet kilat tidak menit gercep security maupun gai gai terimakasih sukses,25,False
 24396,2023-06-27 03:16:13,1,negatif,Kenapa verifikasinya gagal terus? Jd ga bisa transaksi gara2 masalah verifikasi,verifikasi gagal tidak bisa transaksi gara gara masalah verifikasi,9,False
 24397,2023-06-27 02:58:22,1,negatif,Udh pernah pengkinian data ke kcp. Pas instal ulang gagal terus di verifikasi. Beda ama bank sebelah langsung bisa.,kini data kcp pas install ulang gagal verifikasi beda ama bank sebelah langsung bisa,14,False
 24398,2023-06-27 02:53:14,1,negatif,Apa² an kyk gini jdi bikin rugi nominal di banking penrikan 600rb. Yg kluar cma 500rb merugikan sekali,kyk rugi nominal penrikan ribu kluar cma ribu rugi,9,False
