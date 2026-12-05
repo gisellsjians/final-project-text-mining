@@ -33,7 +33,6 @@ pip install -r requirements.txt
 ```python
 import pandas as pd
 d = pd.read_csv("data/processed/bca_prepro_final.csv")   # kolom teks: text_clean
-d = d[~d["is_duplicate"]]          # WAJIB: buang duplikat (syarat dosen dihitung setelah dedup)
 d = d[d["n_tokens"] >= 3]          # opsional: buang ulasan terlalu pendek
 ```
 Notebook 01 **tidak perlu dijalankan ulang**. Kalaupun dijalankan, selesai dalam hitungan detik karena stemming memakai `src/stem_cache.json`.
@@ -53,26 +52,26 @@ Jalankan notebook dari folder `notebooks/` (path data bersifat relatif).
 
 | File | Isi | Dipakai untuk |
 |---|---|---|
-| `bca_prepro_final.csv` | variasi V5, hanya ulasan dengan `n_tokens >= 2` (18.371 dari 26.261 ulasan, duplikat masih ada; sisanya terlalu pendek atau kosong setelah preprocessing) | K-Means, AHC, LDA, NMF (kolom teks: `text_clean`) |
-| `bca_prepro_bertopic.csv` | variasi V2: hanya cleaning + normalisasi slang, tanpa stopword/stemming; duplikat ditandai di kolom `is_duplicate` | BERTopic |
-| `bca_prepro_all_variants.csv` | semua variasi (kolom `txt_V0` … `txt_V7`) | perbandingan variasi preprocessing |
+| `bca_prepro_final.csv` | variasi V5, hanya ulasan dengan `n_tokens >= 2`, **sudah bebas duplikat** (16.761 dokumen) | K-Means, AHC, LDA, NMF (kolom teks: `text_clean`) |
+| `bca_prepro_bertopic.csv` | variasi V2: hanya cleaning + normalisasi slang, tanpa stopword/stemming, `n_tokens >= 2`, **sudah bebas duplikat** (18.784 dokumen) | BERTopic |
+| `bca_prepro_all_variants.csv` | semua variasi (kolom `txt_V0` … `txt_V7`), data lengkap 26.261 ulasan tanpa filter dan tanpa dedup | perbandingan variasi preprocessing |
 | `audit_stemming.csv` | kata yang berubah akibat stemming Sastrawi (hasil mentah) | dokumentasi evaluasi stemming |
 
 Kolom penting: `doc_id`, `at` (tanggal), `score` (rating), `sentiment` (dari rating; hanya untuk evaluasi, **tidak dipakai saat clustering**),
-`content` (teks asli), `text_clean`, `n_tokens`, `is_duplicate` (ditandai, tidak dibuang).
+`content` (teks asli), `text_clean`, `n_tokens`.
 
 **Jumlah data per tahap**
 
 | Tahap | Jumlah |
 |---|---|
 | Data mentah | 26.261 |
-| `bca_prepro_final.csv` (≥2 token, duplikat masih ada) | 18.371 |
-| Setelah buang duplikat (≥2 token) | 16.761 |
-| Setelah buang duplikat (≥3 token) | 15.184 |
-| `bca_prepro_bertopic.csv` (≥2 token, duplikat masih ada) | 21.089 |
-| BERTopic setelah buang duplikat | 18.784 |
+| Final (≥2 token, sebelum buang duplikat) | 18.371 |
+| **`bca_prepro_final.csv`** (setelah buang duplikat) | **16.761** |
+| Final setelah buang duplikat, ≥3 token (opsional) | 15.184 |
+| BERTopic (≥2 token, sebelum buang duplikat) | 21.089 |
+| **`bca_prepro_bertopic.csv`** (setelah buang duplikat) | **18.784** |
 
-Jumlah data final yang dilaporkan di laporan adalah angka **setelah buang duplikat** (syarat minimal 5.000 dokumen).
+Kedua file final sudah bebas duplikat, jadi tidak perlu difilter lagi. Angka inilah yang dilaporkan sebagai jumlah data final di laporan (syarat minimal 5.000 dokumen).
 
 ## Variasi preprocessing
 
@@ -91,7 +90,7 @@ Rekomendasi: **V5** sebagai default, **V7** sebagai pembanding, **V2** untuk BER
 
 ## Keputusan preprocessing
 - Batas minimal 2 token. Kolom `n_tokens` tersedia, jadi filter `>= 3` cukup dilakukan di pandas tanpa menjalankan ulang preprocessing.
-- Duplikat ditandai (`is_duplicate`), tidak dibuang.
+- Duplikat (berdasarkan `text_clean`) dibuang di `bca_prepro_final.csv` dan `bca_prepro_bertopic.csv`; kemunculan pertama dipertahankan (data mentah diurutkan dari ulasan terbaru, jadi yang dipertahankan adalah ulasan terbaru). `bca_prepro_all_variants.csv` tetap berisi data lengkap.
 - Kata negasi (`tidak`, `belum`, `bukan`, `jangan`, `kurang`, `tanpa`) sengaja dipertahankan.
 - "terima kasih" digabung menjadi satu token `terimakasih`.
 - "no" dinormalisasi menjadi `nomor` (no hp, no rek), kecuali pada frasa Inggris bermakna negasi (no good, no problem) yang menjadi `tidak`.
