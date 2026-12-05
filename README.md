@@ -33,8 +33,8 @@ pip install -r requirements.txt
 ```python
 import pandas as pd
 d = pd.read_csv("data/processed/bca_prepro_final.csv")   # kolom teks: text_clean
+d = d[~d["is_duplicate"]]          # WAJIB: buang duplikat (syarat dosen dihitung setelah dedup)
 d = d[d["n_tokens"] >= 3]          # opsional: buang ulasan terlalu pendek
-d = d[~d["is_duplicate"]]          # opsional: buang duplikat
 ```
 Notebook 01 **tidak perlu dijalankan ulang**. Kalaupun dijalankan, selesai dalam hitungan detik karena stemming memakai `src/stem_cache.json`.
 
@@ -53,13 +53,26 @@ Jalankan notebook dari folder `notebooks/` (path data bersifat relatif).
 
 | File | Isi | Dipakai untuk |
 |---|---|---|
-| `bca_prepro_final.csv` | variasi V5, hanya ulasan dengan `n_tokens >= 2` (18.374 dari 26.261 ulasan; sisanya terlalu pendek atau kosong setelah preprocessing) | K-Means, AHC, LDA, NMF (kolom teks: `text_clean`) |
-| `bca_prepro_bertopic.csv` | variasi V2: hanya cleaning + normalisasi slang, tanpa stopword/stemming | BERTopic |
+| `bca_prepro_final.csv` | variasi V5, hanya ulasan dengan `n_tokens >= 2` (18.371 dari 26.261 ulasan, duplikat masih ada; sisanya terlalu pendek atau kosong setelah preprocessing) | K-Means, AHC, LDA, NMF (kolom teks: `text_clean`) |
+| `bca_prepro_bertopic.csv` | variasi V2: hanya cleaning + normalisasi slang, tanpa stopword/stemming; duplikat ditandai di kolom `is_duplicate` | BERTopic |
 | `bca_prepro_all_variants.csv` | semua variasi (kolom `txt_V0` … `txt_V7`) | perbandingan variasi preprocessing |
 | `audit_stemming.csv` | kata yang berubah akibat stemming Sastrawi (hasil mentah) | dokumentasi evaluasi stemming |
 
 Kolom penting: `doc_id`, `at` (tanggal), `score` (rating), `sentiment` (dari rating; hanya untuk evaluasi, **tidak dipakai saat clustering**),
 `content` (teks asli), `text_clean`, `n_tokens`, `is_duplicate` (ditandai, tidak dibuang).
+
+**Jumlah data per tahap**
+
+| Tahap | Jumlah |
+|---|---|
+| Data mentah | 26.261 |
+| `bca_prepro_final.csv` (≥2 token, duplikat masih ada) | 18.371 |
+| Setelah buang duplikat (≥2 token) | 16.761 |
+| Setelah buang duplikat (≥3 token) | 15.184 |
+| `bca_prepro_bertopic.csv` (≥2 token, duplikat masih ada) | 21.089 |
+| BERTopic setelah buang duplikat | 18.784 |
+
+Jumlah data final yang dilaporkan di laporan adalah angka **setelah buang duplikat** (syarat minimal 5.000 dokumen).
 
 ## Variasi preprocessing
 
@@ -81,6 +94,7 @@ Rekomendasi: **V5** sebagai default, **V7** sebagai pembanding, **V2** untuk BER
 - Duplikat ditandai (`is_duplicate`), tidak dibuang.
 - Kata negasi (`tidak`, `belum`, `bukan`, `jangan`, `kurang`, `tanpa`) sengaja dipertahankan.
 - "terima kasih" digabung menjadi satu token `terimakasih`.
+- "no" dinormalisasi menjadi `nomor` (no hp, no rek), kecuali pada frasa Inggris bermakna negasi (no good, no problem) yang menjadi `tidak`.
 - Label `sentiment` diturunkan dari rating: 1–2 negatif, 3 netral, 4–5 positif.
 
 ## Catatan kualitas stemming
@@ -110,6 +124,7 @@ Gunakan variasi yang sama dengan data latih agar hasilnya konsisten. Kata yang b
 - Bahasa daerah dan typo unik tidak semuanya dinormalisasi.
 - Sentimen dari rating tidak selalu sama dengan isi teks.
 - Pada uji cepat, K-Means K=5 menghasilkan satu kluster dominan berisi keluhan dan kluster lain berisi pujian generik; hasil ARI/NMI antar variasi tidak stabil sehingga tidak dipakai untuk memeringkat variasi.
+- Kata `tidak` muncul di ±46% dokumen dan `bisa` di ±29%, sehingga TF-IDF cenderung memisahkan keluhan vs pujian, bukan topik. Pada uji cepat, `max_df=0.15` atau memakai ulasan negatif saja (rating 1–2) menghasilkan kluster yang lebih berbasis topik (OTP/pulsa, saldo terpotong, indikator merah, verifikasi wajah).
 
 ## Hasil & kesimpulan
 _Diisi di akhir proyek oleh seluruh anggota (ringkasan hasil tiap skenario, model terbaik, temuan topik)._
