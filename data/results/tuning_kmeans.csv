@@ -1,0 +1,5 @@
+init,n_init,n_iter,inertia,NPMI,diversitas,entropi_ukuran,cluster_terbesar_%,stabilitas_ARI,silhouette_cosine,NMI_sentimen,waktu_fit_s,rata_rata_peringkat
+random,20,86,5323.9854,0.1879,0.95,0.9863,16.2123,0.96,0.1314,0.1385,1.0584,1.75
+k-means++,5,54,5324.0199,0.1872,0.95,0.9869,15.8624,0.95,0.1313,0.1382,0.3581,1.75
+random,5,225,5324.0259,0.1872,0.95,0.9869,15.803,0.944,0.1312,0.1382,0.4525,2.0
+k-means++,20,40,5323.9806,0.1872,0.95,0.9863,16.0473,0.9471,0.1314,0.1383,1.2268,2.25
