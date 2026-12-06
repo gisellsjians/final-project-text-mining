@@ -17,7 +17,7 @@ data di `data/processed/` adalah hasil pengolahan (preprocessing) oleh kelompok 
 | Anggota | Tugas | Skenario pengujian | Status |
 |---|---|---|---|
 | Ines | Data collection, preprocessing | Variasi tahapan preprocessing | Selesai (`notebooks/01_preprocessing.ipynb`) |
-| Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | Belum |
+| Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | Ekstraksi fitur selesai (`notebooks/02_fitur_elena.ipynb`, `src/features.py`); evaluasi hasil pemodelan menunggu Indy |
 | Indy | Pemodelan | Tuning parameter, perbandingan algoritma | Belum |
 | Ghisele | Streamlit | Variasi rasio data latih/uji, variasi jumlah K | Belum |
 
@@ -117,6 +117,21 @@ Gunakan variasi yang sama dengan data latih agar hasilnya konsisten. Kata yang b
 (cepat per kata) dan disimpan di memori selama program berjalan.
 
 **Untuk Streamlit:** panggil `load_stem_cache()` di dalam fungsi ber-decorator `@st.cache_resource` supaya tidak diulang pada setiap interaksi.
+
+## Representasi teks (bagian Elena)
+
+Notebook `notebooks/02_fitur_elena.ipynb` membandingkan 7 representasi dengan K-Means (K=8) pada `bca_prepro_final.csv` (`n_tokens >= 3`, 15.184 dokumen).
+Konfigurasi semua representasi ada di `src/features.py` supaya anggota lain memakai setelan yang sama:
+
+```python
+import sys; sys.path.append("../src")
+from features import build_features, REPRESENTATIONS
+X, vec = build_features(df["text_clean"], "W2V_TFIDF")   # pilihan: BoW, TFIDF, TFIDF_maxdf, TFIDF_bigram, LSA, LSA_maxdf, W2V_TFIDF
+X_baru = vec.transform(["verifikasi wajah gagal terus"])  # untuk data baru (Streamlit)
+```
+
+Hasil (CSV, gambar, label cluster per `doc_id`) ada di `data/results/`. Ringkasan: **W2V_TFIDF** terbaik secara keseluruhan, **LSA** kedua, **BoW** terlemah; `max_df=0.15` tidak otomatis lebih baik.
+Butuh library tambahan `gensim` (sudah ada di `requirements.txt`).
 
 ## Keterbatasan
 - Kamus slang, override stemming, dan stopword disusun manual dari kosakata dataset ini; kata berfrekuensi sangat rendah mungkin belum tercakup.
