@@ -1,0 +1,4 @@
+representasi,silhouette,intra,inter,CI,NPMI,stabilitas_ARI,ARI_sentimen,purity_sentimen,cluster_terbesar_%,dimensi
+LSA-50,0.1365,0.321,0.0836,0.4754,0.1717,0.5104,0.0628,0.7581,25.4208,50
+LSA-100,0.0954,0.2493,0.0571,0.3944,0.1664,0.506,0.0259,0.7134,32.3388,100
+LSA-200,0.0675,0.1936,0.0431,0.322,0.1647,0.5801,0.022,0.7123,34.1673,200

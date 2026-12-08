@@ -1,0 +1,33 @@
+representasi,cluster,nama,negatif,netral,positif,n
+BoW,0,"Login, update & install",72.0,11.0,17.0,3110
+BoW,1,Saldo & transaksi,76.0,11.0,13.0,1180
+BoW,2,Campuran (cluster besar),57.0,9.0,34.0,4672
+BoW,3,Pujian & kemudahan (1),5.0,3.0,93.0,505
+BoW,4,Verifikasi wajah/KTP,87.0,8.0,4.0,1492
+BoW,5,"OTP, SMS & pulsa (1)",74.0,8.0,18.0,2468
+BoW,6,Pujian & kemudahan (2),5.0,2.0,94.0,709
+BoW,7,"OTP, SMS & pulsa (2)",73.0,10.0,17.0,1013
+TFIDF,0,Saldo & transaksi (1),63.0,11.0,26.0,172
+TFIDF,1,Campuran (cluster besar),56.0,8.0,36.0,6445
+TFIDF,2,"OTP, SMS & pulsa",84.0,8.0,8.0,1567
+TFIDF,3,Indikator & jaringan,74.0,12.0,14.0,738
+TFIDF,4,Verifikasi wajah/KTP,87.0,9.0,4.0,1554
+TFIDF,5,Pujian & kemudahan,5.0,2.0,94.0,904
+TFIDF,6,Saldo & transaksi (2),76.0,11.0,13.0,1490
+TFIDF,7,"Login, update & install",71.0,11.0,18.0,2279
+LSA,0,Verifikasi wajah/KTP,87.0,8.0,5.0,1702
+LSA,1,"OTP, SMS & pulsa",84.0,8.0,8.0,1759
+LSA,2,Pujian & kemudahan,4.0,2.0,94.0,1216
+LSA,3,"Login, update & install (1)",69.0,11.0,20.0,2510
+LSA,4,Campuran (cluster besar),54.0,8.0,37.0,4899
+LSA,5,Indikator & jaringan,75.0,12.0,13.0,780
+LSA,6,Saldo & transaksi,77.0,11.0,13.0,1662
+LSA,7,"Login, update & install (2)",75.0,12.0,13.0,621
+W2V_TFIDF,0,Saldo & transaksi,73.0,11.0,16.0,2171
+W2V_TFIDF,1,"OTP, SMS & pulsa",83.0,8.0,9.0,2431
+W2V_TFIDF,2,Gangguan & maintenance,79.0,9.0,11.0,1286
+W2V_TFIDF,3,"Login, update & install",69.0,13.0,18.0,2140
+W2V_TFIDF,4,Pujian & kemudahan,4.0,1.0,95.0,1980
+W2V_TFIDF,5,Indikator & jaringan,75.0,11.0,14.0,1106
+W2V_TFIDF,6,Verifikasi wajah/KTP,87.0,7.0,5.0,1855
+W2V_TFIDF,7,Layanan bank & CS,50.0,10.0,40.0,2180
