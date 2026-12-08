@@ -17,7 +17,7 @@ data di `data/processed/` adalah hasil pengolahan (preprocessing) oleh kelompok 
 | Anggota | Tugas | Skenario pengujian | Status |
 |---|---|---|---|
 | Ines | Data collection, preprocessing | Variasi tahapan preprocessing | Selesai (`notebooks/01_preprocessing.ipynb`) |
-| Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | Belum |
+| Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | Representasi teks selesai (`notebooks/02_representasi_evaluasi.ipynb`, `src/features.py`); evaluasi hasil pemodelan menyusul |
 | Indy | Pemodelan | Tuning parameter, perbandingan algoritma | Belum |
 | Ghisele | Streamlit | Variasi rasio data latih/uji, variasi jumlah K | Belum |
 
@@ -117,6 +117,30 @@ Gunakan variasi yang sama dengan data latih agar hasilnya konsisten. Kata yang b
 (cepat per kata) dan disimpan di memori selama program berjalan.
 
 **Untuk Streamlit:** panggil `load_stem_cache()` di dalam fungsi ber-decorator `@st.cache_resource` supaya tidak diulang pada setiap interaksi.
+
+## Representasi teks & evaluasi
+
+Notebook `notebooks/02_representasi_evaluasi.ipynb` membandingkan **4 representasi teks** dengan K-Means (K=8, k-means++, n_init=10, seed 42)
+pada `bca_prepro_final.csv` (V5, `n_tokens >= 3`, 15.149 dokumen setelah 35 ulasan tanpa kata di kosakata dibuang; sama dengan notebook pemodelan, `doc_id` cocok dengan `label_model.csv`).
+Representasi dibangun dengan `src/features.py` (dipakai bersama notebook pemodelan; tidak diubah):
+
+```python
+import sys; sys.path.append("../src")
+from features import build_features
+X, vec = build_features(df["text_clean"], "W2V_TFIDF")   # tersedia: BoW, TFIDF, TFIDF_maxdf, TFIDF_bigram, LSA, LSA_maxdf, W2V_TFIDF
+X_baru = vec.transform(["verifikasi wajah gagal terus"])  # data baru (Streamlit)
+```
+
+| Representasi | Sumber | Catatan |
+|---|---|---|
+| `BoW` | tambahan | frekuensi **mentah** di `features.py` (masukan LDA); di notebook 02 dinormalisasi L2 hanya untuk perbandingan K-Means |
+| `TFIDF` | materi | `sublinear_tf=True` (setelan di `features.py`, dipakai NMF) |
+| `LSA` | materi | TF-IDF + SVD 100 dimensi; variasi 50/100/200 diuji di notebook 02 |
+| `W2V_TFIDF` | tambahan (di luar materi) | Word2Vec dilatih di korpus ini, rata-rata berbobot TF-IDF; butuh `gensim` |
+
+**Metrik:** silhouette dan Clustering Index (utama); NPMI dan stabilitas ARI antar seed (pendukung); ARI, purity, dan tabel kontingensi vs sentimen (diagnostik, sentimen bukan topik); kata teratas dan penamaan cluster.
+Hasil (CSV berawalan `representasi_`, gambar, label cluster per `doc_id`) ada di `data/results/`; penjelasan metode di `docs/penjelasan_representasi_evaluasi.md`.
+Ringkasan: **W2V_TFIDF** terbaik (cluster paling seimbang dan mudah dibaca), **LSA-100** pembanding yang sesuai materi; `max_df` tidak memperbaiki cluster pada K-Means K=8; BoW+L2, TF-IDF, dan LSA tidak ada yang jelas unggul satu sama lain.
 
 ## Keterbatasan
 - Kamus slang, override stemming, dan stopword disusun manual dari kosakata dataset ini; kata berfrekuensi sangat rendah mungkin belum tercakup.

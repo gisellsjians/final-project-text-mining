@@ -1,0 +1,5 @@
+n_neighbors,min_cluster_size,n_topik_alami,outlier_sebelum_%,n_topik,NPMI,diversitas,entropi_ukuran,cluster_terbesar_%,stabilitas_ARI,silhouette_cosine,NMI_sentimen,waktu_fit_s,rata_rata_peringkat
+15,60,46,23.7309,8,0.1302,0.925,0.9084,24.0478,0.6033,0.0485,0.1484,19.8854,1.5
+30,30,70,32.5566,8,0.1267,0.8875,0.8261,33.2761,0.7433,0.0364,0.1595,28.3185,2.5
+30,60,45,28.1867,8,0.0737,0.8625,0.851,32.7942,0.8356,0.0322,0.152,25.9183,2.75
+15,30,72,26.0017,8,0.0991,0.8375,0.8694,32.1341,0.5675,0.0282,0.1453,20.7986,3.25

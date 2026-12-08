@@ -1,0 +1,8 @@
+linkage,metric,NPMI,diversitas,entropi_ukuran,cluster_terbesar_%,stabilitas_ARI,silhouette_cosine,NMI_sentimen,waktu_fit_s,rata_rata_peringkat
+ward,euclidean,0.1847,0.95,0.8986,28.1669,0.3724,0.0511,0.1035,17.7857,2.0
+complete,euclidean,0.1334,0.9,0.9194,23.4999,0.1735,0.0151,0.0806,20.2704,2.25
+complete,cosine,0.1334,0.9,0.9194,23.4999,0.1735,0.0151,0.0806,16.0464,2.25
+average,cosine,-0.5831,0.5875,0.2379,81.4311,0.0596,0.0728,0.2149,15.3156,4.75
+single,euclidean,-0.7898,0.425,0.0024,99.9538,0.703,0.0988,0.0015,18.4896,4.75
+single,cosine,-0.7898,0.425,0.0024,99.9538,0.703,0.0988,0.0015,8.8177,4.75
+average,euclidean,-0.7211,0.4875,0.0038,99.9208,0.0973,0.0675,0.0015,16.5095,5.25

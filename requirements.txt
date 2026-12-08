@@ -9,3 +9,5 @@ ipykernel
 # gensim
 # bertopic
 # sentence-transformers
+
+gensim
