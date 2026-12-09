@@ -1,0 +1,12 @@
+representasi,dokumen,fitur,tipe,dtype,nilai non-nol,kepadatan (%),non-nol per ulasan,memori (MB),ada nilai negatif,rata-rata norma L2,ulasan vektor nol,arti fitur,waktu 1x bangun (dtk),waktu rata-rata 3x (dtk),simpangan baku waktu (dtk)
+BoW,15149,1840,sparse,int64,129880,0.47,8.6,1.6,False,3.281,0,kata,0.08,0.08,0.0
+BoW_L2,15149,1840,sparse,float64,129880,0.47,8.6,1.6,False,1.0,0,kata,,,
+TFIDF,15149,1840,sparse,float64,129880,0.47,8.6,1.6,False,1.0,0,kata,0.08,0.08,0.0
+TFIDF_bigram,15149,5644,sparse,float64,197299,0.23,13.0,2.4,False,1.0,0,kata + pasangan kata,0.17,0.17,0.0
+TFIDF_maxdf,15149,1837,sparse,float64,115117,0.41,7.6,1.4,False,0.998,33,kata,0.08,0.08,0.0
+TFIDF_maxdf0.4,15149,1839,sparse,float64,122274,0.44,8.1,1.5,False,1.0,3,kata,0.08,,
+LSA,15149,100,dense,float64,1514900,100.0,100.0,12.1,True,1.0,0,komponen laten,0.35,0.37,0.0
+LSA-50,15149,50,dense,float64,757450,100.0,50.0,6.1,True,1.0,0,komponen laten,0.17,,
+LSA-200,15149,200,dense,float64,3029800,100.0,200.0,24.2,True,1.0,0,komponen laten,0.63,,
+LSA_maxdf,15149,100,dense,float64,1511600,99.78,99.8,12.1,True,0.998,33,komponen laten,0.38,0.35,0.02
+W2V_TFIDF,15149,100,dense,float64,1514900,100.0,100.0,12.1,True,1.0,0,dimensi embedding,4.64,4.57,0.1
