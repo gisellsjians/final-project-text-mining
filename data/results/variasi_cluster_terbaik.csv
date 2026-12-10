@@ -1,0 +1,3 @@
+model,K_terbaik,peringkat,K_terbaik_tanpa_diversitas,peringkat_tanpa_diversitas
+K-Means,8,2.6667,10,2.5
+AHC,4,1.3333,4,1.5

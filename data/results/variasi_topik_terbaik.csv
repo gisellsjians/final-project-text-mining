@@ -1,0 +1,4 @@
+model,K_terbaik,peringkat,K_terbaik_tanpa_diversitas,peringkat_tanpa_diversitas
+NMF,6,1.3333,6,1.0
+LDA,12,2.6667,12,1.5
+BERTopic,8,1.6667,8,1.0
