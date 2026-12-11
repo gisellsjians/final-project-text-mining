@@ -1,6 +1,5 @@
-model,konfigurasi,n_topik,NPMI,diversitas,entropi_ukuran,stabilitas_ARI,cluster_terbesar_%,outlier_%,silhouette_cosine,NMI_sentimen,NPMI_native,waktu_fit_s,rata_rata_peringkat
-K-Means,"W2V_TFIDF, init=random, n_init=20",8,0.1879,0.95,0.9863,0.96,16.2123,0.0,0.0609,0.1385,,1.2911,1.25
-NMF,"init=nndsvda, loss=frobenius, alpha_W=1e-05",8,0.1737,0.925,0.9828,0.7678,16.9503,0.3037,0.0857,0.0963,0.1614,0.8311,2.75
-AHC,"W2V_TFIDF, ward/euclidean",8,0.1847,0.95,0.8986,0.3724,28.1669,0.0,0.0295,0.1035,,22.2091,3.25
-LDA,"alpha=0.5, eta=0.1",8,0.1006,0.9625,0.9641,0.3155,20.9783,0.0,0.0434,0.1005,0.1042,29.0828,3.5
-BERTopic,"n_neighbors=15, min_cluster_size=60",8,0.1302,0.925,0.9084,0.6033,24.0478,0.0,0.0485,0.1484,,19.8854,3.75
+model,konfigurasi,n_topik,NPMI,diversitas,stabilitas_subsampel,cluster_terbesar_%,silhouette,perplexity_uji,waktu_fit_s,rata_rata_peringkat
+K-Means,"W2V_TFIDF, init=k-means++, n_init=20",6,0.2007,0.95,0.9649,21.942,0.1304,,0.8633,1.3333
+AHC,"W2V_TFIDF, ward/euclidean",4,0.1885,1.0,0.4684,41.8774,0.082,,23.274,2.3333
+NMF,"init=nndsvda, loss=frobenius, alpha_W=0.0",6,0.1876,0.9333,0.9298,20.4832,,,0.2952,3.0
+LDA,"alpha=0.5, eta=0.1",12,0.1099,0.9417,0.5377,14.661,,511.8113,17.0834,3.3333

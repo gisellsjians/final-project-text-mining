@@ -1,8 +1,8 @@
-linkage,metric,NPMI,diversitas,entropi_ukuran,cluster_terbesar_%,stabilitas_ARI,silhouette_cosine,NMI_sentimen,waktu_fit_s,rata_rata_peringkat
-ward,euclidean,0.1847,0.95,0.8986,28.1669,0.3724,0.0511,0.1035,17.7857,2.0
-complete,euclidean,0.1334,0.9,0.9194,23.4999,0.1735,0.0151,0.0806,20.2704,2.25
-complete,cosine,0.1334,0.9,0.9194,23.4999,0.1735,0.0151,0.0806,16.0464,2.25
-average,cosine,-0.5831,0.5875,0.2379,81.4311,0.0596,0.0728,0.2149,15.3156,4.75
-single,euclidean,-0.7898,0.425,0.0024,99.9538,0.703,0.0988,0.0015,18.4896,4.75
-single,cosine,-0.7898,0.425,0.0024,99.9538,0.703,0.0988,0.0015,8.8177,4.75
-average,euclidean,-0.7211,0.4875,0.0038,99.9208,0.0973,0.0675,0.0015,16.5095,5.25
+linkage,metric,NPMI,diversitas,cluster_terbesar_%,stabilitas_subsampel,silhouette,waktu_fit_s,rata_rata_peringkat
+ward,euclidean,0.1885,1.0,41.8774,0.4684,0.082,16.2874,1.0
+complete,euclidean,0.1691,0.975,45.0063,0.144,0.0047,18.0815,3.3333
+complete,cosine,0.1691,0.975,45.0063,0.144,0.0047,13.0445,3.3333
+average,euclidean,-0.618,0.7,99.9604,0.2376,0.1904,17.2097,4.3333
+average,cosine,-0.6316,0.7,99.9604,0.2596,0.1772,16.0893,4.3333
+single,euclidean,-0.6737,0.625,99.9802,0.3165,0.0754,10.8248,4.6667
+single,cosine,-0.6737,0.625,99.9802,0.3165,0.0754,5.9893,4.6667

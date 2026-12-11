@@ -1,11 +1,17 @@
 {
-  "K": 8,
-  "N_TOPICS": 8,
+  "K": {
+    "K-Means": 6,
+    "AHC": 4
+  },
+  "N_TOPICS": {
+    "NMF": 6,
+    "LDA": 12
+  },
   "SEED": 42,
   "MIN_TOKENS": 3,
   "K-Means": {
     "representasi": "W2V_TFIDF",
-    "init": "random",
+    "init": "k-means++",
     "n_init": 20
   },
   "AHC": {
@@ -16,7 +22,7 @@
   "NMF": {
     "init": "nndsvda",
     "beta_loss": "frobenius",
-    "alpha_W": 1e-05
+    "alpha_W": 0.0
   },
   "LDA": {
     "doc_topic_prior": 0.5,
@@ -24,14 +30,8 @@
   },
   "peringkat_model": [
     "K-Means",
-    "NMF",
     "AHC",
-    "LDA",
-    "BERTopic"
-  ],
-  "BERTopic": {
-    "n_neighbors": 15,
-    "min_cluster_size": 60,
-    "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-  }
+    "NMF",
+    "LDA"
+  ]
 }
