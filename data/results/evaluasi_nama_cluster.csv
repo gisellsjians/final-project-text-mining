@@ -1,0 +1,29 @@
+model,cluster,nama
+K-Means,0,Verifikasi wajah/KTP
+K-Means,1,"Aplikasi error, update & gangguan (generik)"
+K-Means,2,Saldo & transaksi
+K-Means,3,Pujian & kemudahan
+K-Means,4,Indikator merah & jaringan
+K-Means,5,"OTP, SMS & pulsa"
+AHC,0,Saldo & transaksi (cluster besar)
+AHC,1,Pujian & kemudahan
+AHC,2,"Verifikasi, OTP & login (campuran)"
+AHC,3,Indikator merah & jaringan
+NMF,0,"Akses aplikasi: login, update & install"
+NMF,1,Verifikasi wajah/KTP
+NMF,2,Pujian & kemudahan
+NMF,3,Saldo & transaksi
+NMF,4,Indikator merah & jaringan
+NMF,5,"OTP, SMS & pulsa"
+LDA,0,"OTP, SMS & pulsa (aktivasi)"
+LDA,1,Layanan & tampilan (campuran positif-negatif)
+LDA,2,Gangguan & maintenance
+LDA,3,Verifikasi wajah/KTP
+LDA,4,Saldo & transaksi
+LDA,5,"Layanan bank & CS (ATM, blokir)"
+LDA,6,Pujian & kemudahan
+LDA,7,"OTP, top up & kartu"
+LDA,8,Akses aplikasi: login & update
+LDA,9,Autentikasi identitas (ulasan berbahasa Inggris)
+LDA,10,Indikator merah & jaringan
+LDA,11,Pujian tampilan & kemudahan

@@ -1,0 +1,37 @@
+model,cluster,nama,rating,ulasan
+K-Means,0,Verifikasi wajah/KTP,2,Verifikasi Wajah Selalu gagal dan Tidak bisa verifikasi
+K-Means,0,Verifikasi wajah/KTP,1,Ga bsa verifikasi wajah gagal trs
+K-Means,0,Verifikasi wajah/KTP,1,Verifikasi wajah gagal trus...susah bgt ga bisa2
+K-Means,1,"Aplikasi error, update & gangguan (generik)",1,Knpa saya gk bisa update??? Gk bisa buka mbca nya lagi????
+K-Means,1,"Aplikasi error, update & gangguan (generik)",1,Aplikasi gaje gbs di update jd gbs transaksi
+K-Means,1,"Aplikasi error, update & gangguan (generik)",1,Knp mau d update aplks nya ga bisa bisa yaa
+K-Means,2,Saldo & transaksi,1,"Saya tranfer ke rekening lain, tidak masuk ke yang saya tranfer tpi saldo sudah terpotong, gimana sih"
+K-Means,2,Saldo & transaksi,1,"ni kenapa lagi, gabisa cek saldo/ TF?"
+K-Means,2,Saldo & transaksi,1,"Setiap kali uang masuk dari transferan selalu terpotong, dan di cek di mutasi gak ada"
+K-Means,3,Pujian & kemudahan,5,Aplikasi cepat dan mudah sangat membantu dalam bertransaksi terimah kasih
+K-Means,3,Pujian & kemudahan,5,Transaksi jadi lebih mudah dan cepat sangat membantu Terima kasih.
+K-Means,3,Pujian & kemudahan,5,makasi bca sudah membantu transaksi sy sangat mudah dan cepat
+K-Means,4,Indikator merah & jaringan,1,Lampu indikator merah terus GaK pernah hijau Kenapa ini .. saya tidak bisa melakukan transaksi ...
+K-Means,4,Indikator merah & jaringan,1,Kenapa lampu indikator merah terus tidak mau hijau..
+K-Means,4,Indikator merah & jaringan,1,"Lampu indikator merah terus, tidak bisa transaksi apapun !!!!"
+K-Means,5,"OTP, SMS & pulsa",1,"Mau login gak bisa2, sampe habis nih pulsa buat ngirim sms verifikasi"
+K-Means,5,"OTP, SMS & pulsa",1,"Ganti nomor malah nggak bisa masuk,kirim sms berungkali tetap nngak bisa pulsa sampai habis"
+K-Means,5,"OTP, SMS & pulsa",1,Kenapa yaa ga bisa kirim sms verifikasi mibile bca nya selalu gagal. Padahal pulsa nya ada
+NMF,0,"Akses aplikasi: login, update & install",1,Knp udahh bberpa kali gk bisa dwoandload aplikasi
+NMF,0,"Akses aplikasi: login, update & install",1,Knpa saya gk bisa update??? Gk bisa buka mbca nya lagi????
+NMF,0,"Akses aplikasi: login, update & install",1,Knp mau d update aplks nya ga bisa bisa yaa
+NMF,1,Verifikasi wajah/KTP,2,Verifikasi Wajah Selalu gagal dan Tidak bisa verifikasi
+NMF,1,Verifikasi wajah/KTP,1,Ga bsa verifikasi wajah gagal trs
+NMF,1,Verifikasi wajah/KTP,1,Verifikasi wajah selalu gagal. Opo iki
+NMF,2,Pujian & kemudahan,5,makasi bca sudah membantu transaksi sy sangat mudah dan cepat
+NMF,2,Pujian & kemudahan,5,Transaksi jadi lebih mudah dan cepat sangat membantu Terima kasih.
+NMF,2,Pujian & kemudahan,5,Aplikasi cepat dan mudah sangat membantu dalam bertransaksi terimah kasih
+NMF,3,Saldo & transaksi,1,"ni kenapa lagi, gabisa cek saldo/ TF?"
+NMF,3,Saldo & transaksi,1,"Saya tranfer ke rekening lain, tidak masuk ke yang saya tranfer tpi saldo sudah terpotong, gimana sih"
+NMF,3,Saldo & transaksi,3,Halo kenapa saya cek saldo mbangking tidak bisa padahal tidak ada updatan
+NMF,4,Indikator merah & jaringan,1,"Kenapa ya lampu indikatornya merah terus padahal sinyal bagus, tolong diperbaiki"
+NMF,4,Indikator merah & jaringan,1,lampu indikator selalu merah padahal sinyal bagus
+NMF,4,Indikator merah & jaringan,1,Ini kenapa lampu indikator gua merah trs ya padahal jaringan bagus
+NMF,5,"OTP, SMS & pulsa",1,"Mau login gak bisa2, sampe habis nih pulsa buat ngirim sms verifikasi"
+NMF,5,"OTP, SMS & pulsa",1,pulsa ku sudah habis tapi kode otp ga dikirim kirim
+NMF,5,"OTP, SMS & pulsa",1,"kaya aplikasi minta pulsa doang , udah 2 hari kirim sms sampe sekarang buat login mbanking tapi kode OTP ga masuk masuk . udah ngikutin apa yang di bilas CS BCA juga sama"

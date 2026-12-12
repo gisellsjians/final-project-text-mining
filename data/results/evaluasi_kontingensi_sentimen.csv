@@ -1,0 +1,29 @@
+model,cluster,nama,negatif,netral,positif,n,selisih negatif
+K-Means,0,Verifikasi wajah/KTP,86.5,7.6,5.9,2022,22.3
+K-Means,1,"Aplikasi error, update & gangguan (generik)",72.6,11.4,16.0,3324,8.4
+K-Means,2,Saldo & transaksi,70.2,10.8,19.0,2807,6.0
+K-Means,3,Pujian & kemudahan,10.6,3.8,85.6,2773,-53.6
+K-Means,4,Indikator merah & jaringan,75.2,10.8,14.0,1101,11.0
+K-Means,5,"OTP, SMS & pulsa",79.0,8.9,12.1,3122,14.8
+AHC,0,Saldo & transaksi (cluster besar),64.2,9.9,26.0,6344,0.0
+AHC,1,Pujian & kemudahan,9.0,2.3,88.7,1804,-55.2
+AHC,2,"Verifikasi, OTP & login (campuran)",79.0,9.3,11.7,6227,14.8
+AHC,3,Indikator merah & jaringan,73.9,11.6,14.5,774,9.7
+NMF,0,"Akses aplikasi: login, update & install",67.8,11.2,21.0,3103,3.6
+NMF,1,Verifikasi wajah/KTP,83.5,8.2,8.3,2660,19.3
+NMF,2,Pujian & kemudahan,17.8,4.1,78.1,2633,-46.4
+NMF,3,Saldo & transaksi,71.1,10.6,18.3,2989,6.9
+NMF,4,Indikator merah & jaringan,67.7,9.9,22.4,1654,3.5
+NMF,5,"OTP, SMS & pulsa",79.9,8.5,11.6,2110,15.7
+LDA,0,"OTP, SMS & pulsa (aktivasi)",86.5,5.7,7.9,968,22.3
+LDA,1,Layanan & tampilan (campuran positif-negatif),39.3,8.0,52.7,725,-24.9
+LDA,2,Gangguan & maintenance,72.7,6.4,20.9,824,8.5
+LDA,3,Verifikasi wajah/KTP,84.9,8.2,6.8,1966,20.7
+LDA,4,Saldo & transaksi,71.0,11.3,17.7,2131,6.8
+LDA,5,"Layanan bank & CS (ATM, blokir)",60.7,9.0,30.3,1051,-3.5
+LDA,6,Pujian & kemudahan,10.9,3.8,85.3,1685,-53.3
+LDA,7,"OTP, top up & kartu",67.7,11.2,21.1,1128,3.5
+LDA,8,Akses aplikasi: login & update,73.4,10.7,15.9,2221,9.2
+LDA,9,Autentikasi identitas (ulasan berbahasa Inggris),68.1,11.6,20.3,689,3.9
+LDA,10,Indikator merah & jaringan,73.2,10.7,16.1,1332,9.0
+LDA,11,Pujian tampilan & kemudahan,37.3,5.1,57.6,429,-26.9

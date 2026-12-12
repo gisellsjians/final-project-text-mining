@@ -1,0 +1,9 @@
+tema,K-Means % data,K-Means % neg,AHC % data,AHC % neg,NMF % data,NMF % neg,LDA % data,LDA % neg
+Verifikasi wajah/KTP,13.3,86.0,,,17.6,84.0,13.0,85.0
+"OTP, SMS & pulsa",20.6,79.0,,,13.9,80.0,13.8,76.0
+Saldo & transaksi,18.5,70.0,41.9,64.0,19.7,71.0,14.1,71.0
+Indikator merah & jaringan,7.3,75.0,5.1,74.0,10.9,68.0,8.8,73.0
+Pujian & kemudahan,18.3,11.0,11.9,9.0,17.4,18.0,14.0,16.0
+"Akses aplikasi, error & gangguan (generik)",21.9,73.0,,,20.5,68.0,24.6,72.0
+Layanan bank & CS,,,,,,,11.7,52.0
+Campuran besar (tidak terpecah),,,41.1,79.0,,,,
