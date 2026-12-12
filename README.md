@@ -16,7 +16,7 @@ data di `data/processed/` adalah hasil pengolahan (preprocessing) oleh kelompok 
 
 | Anggota | Tugas | Skenario pengujian | Status |
 |---|---|---|---|
-| Ines | Data collection, preprocessing | Variasi tahapan preprocessing | Selesai (`notebooks/01_preprocessing.ipynb`) |
+| Inessa | Data collection, preprocessing | Variasi tahapan preprocessing | Selesai (`notebooks/01_preprocessing.ipynb`) |
 | Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | Representasi teks selesai (`notebooks/02_representasi_teks.ipynb`, `src/features.py`); evaluasi hasil pemodelan menyusul |
 | Indy | Pemodelan | Tuning parameter, perbandingan algoritma | Belum |
 | Ghisele | Streamlit | Variasi rasio data latih/uji, variasi jumlah K | Belum |
@@ -53,7 +53,6 @@ Jalankan notebook dari folder `notebooks/` (path data bersifat relatif).
 | File | Isi | Dipakai untuk |
 |---|---|---|
 | `bca_prepro_final.csv` | variasi V5, hanya ulasan dengan `n_tokens >= 2`, **sudah bebas duplikat** (16.761 dokumen) | K-Means, AHC, LDA, NMF (kolom teks: `text_clean`) |
-| `bca_prepro_bertopic.csv` | variasi V2: hanya cleaning + normalisasi slang, tanpa stopword/stemming, `n_tokens >= 2`, **sudah bebas duplikat** (18.784 dokumen) | BERTopic |
 | `bca_prepro_all_variants.csv` | semua variasi (kolom `txt_V0` … `txt_V7`), data lengkap 26.261 ulasan tanpa filter dan tanpa dedup | perbandingan variasi preprocessing |
 | `audit_stemming.csv` | kata yang berubah akibat stemming Sastrawi (hasil mentah) | dokumentasi evaluasi stemming |
 
@@ -68,10 +67,8 @@ Kolom penting: `doc_id`, `at` (tanggal), `score` (rating), `sentiment` (dari rat
 | Final (≥2 token, sebelum buang duplikat) | 18.371 |
 | **`bca_prepro_final.csv`** (setelah buang duplikat) | **16.761** |
 | Final setelah buang duplikat, ≥3 token (opsional) | 15.184 |
-| BERTopic (≥2 token, sebelum buang duplikat) | 21.089 |
-| **`bca_prepro_bertopic.csv`** (setelah buang duplikat) | **18.784** |
 
-Kedua file final sudah bebas duplikat, jadi tidak perlu difilter lagi. Angka inilah yang dilaporkan sebagai jumlah data final di laporan (syarat minimal 5.000 dokumen).
+File final sudah bebas duplikat, jadi tidak perlu difilter lagi. Angka inilah yang dilaporkan sebagai jumlah data final di laporan (syarat minimal 5.000 dokumen).
 
 ## Variasi preprocessing
 
@@ -86,11 +83,11 @@ Kedua file final sudah bebas duplikat, jadi tidak perlu difilter lagi. Angka ini
 | V6 | V5 + emoji sebagai token polaritas |
 | V7 | V5 + gabung negasi (`tidak_bisa`) |
 
-Rekomendasi: **V5** sebagai default, **V7** sebagai pembanding, **V2** untuk BERTopic.
+Rekomendasi: **V5** sebagai default dan **V7** sebagai pembanding.
 
 ## Keputusan preprocessing
 - Batas minimal 2 token. Kolom `n_tokens` tersedia, jadi filter `>= 3` cukup dilakukan di pandas tanpa menjalankan ulang preprocessing.
-- Duplikat (berdasarkan `text_clean`) dibuang di `bca_prepro_final.csv` dan `bca_prepro_bertopic.csv`; kemunculan pertama dipertahankan (data mentah diurutkan dari ulasan terbaru, jadi yang dipertahankan adalah ulasan terbaru). `bca_prepro_all_variants.csv` tetap berisi data lengkap.
+- Duplikat (berdasarkan `text_clean`) dibuang di `bca_prepro_final.csv`; kemunculan pertama dipertahankan (data mentah diurutkan dari ulasan terbaru, jadi yang dipertahankan adalah ulasan terbaru). `bca_prepro_all_variants.csv` tetap berisi data lengkap.
 - Kata negasi (`tidak`, `belum`, `bukan`, `jangan`, `kurang`, `tanpa`) sengaja dipertahankan.
 - "terima kasih" digabung menjadi satu token `terimakasih`.
 - "no" dinormalisasi menjadi `nomor` (no hp, no rek), kecuali pada frasa Inggris bermakna negasi (no good, no problem) yang menjadi `tidak`.
