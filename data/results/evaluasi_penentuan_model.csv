@@ -1,0 +1,5 @@
+,model terbaik,rata_rata_peringkat,jumlah cluster,cluster terbesar %,NPMI cluster terlemah,rata-rata NMI dgn model lain,NPMI,diversitas,stabilitas_subsampel
+K-Means,True,1.333,6,21.9,0.05,0.4,0.201,0.95,0.965
+AHC,False,2.333,4,41.9,0.12,0.28,0.188,1.0,0.468
+NMF,False,3.0,6,20.5,0.09,0.35,0.188,0.933,0.93
+LDA,False,3.333,12,14.7,-0.24,0.33,0.11,0.942,0.538
