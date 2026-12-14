@@ -1,0 +1,13 @@
+# Dependensi prototipe Streamlit (app/). Python 3.12 disarankan (sama dengan notebook).
+streamlit>=1.45
+plotly>=5.22
+pandas
+numpy
+scikit-learn==1.9.*      # samakan dengan versi saat model di models/ dilatih
+joblib
+gensim                   # dibutuhkan untuk memuat vectorizer W2V_TFIDF di kmeans.joblib / ahc_centroids.joblib
+Sastrawi                 # stemming pada preprocessing (src/preprocessing.py)
+wordcloud
+openpyxl                 # membaca unggahan .xlsx
+# Hanya untuk app/scripts/build_projection.py (tidak dibutuhkan saat aplikasi berjalan):
+# umap-learn
