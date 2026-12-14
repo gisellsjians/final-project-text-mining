@@ -314,7 +314,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--blue) !importa
 @media (max-width: 1350px) { .donut-wrap { grid-template-columns: 1fr; justify-items: center; } .donut-wrap .legend-list { width: 100%; } }
 .legend-list { display: flex; flex-direction: column; gap: .55rem; }
 .lg-row { display: flex; align-items: center; gap: .55rem; font-size: .8rem; }
-.lg-name { flex: 1; min-width: 0; color: #3D5672; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lg-name { flex: 1; min-width: 0; color: #3D5672; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lg-row b { color: var(--text); font-weight: 700; }
 
 .kw-list { display: flex; flex-direction: column; gap: .35rem; }
