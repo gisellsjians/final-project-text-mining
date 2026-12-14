@@ -11,23 +11,46 @@ from core import data as D
 TYPES = ["Clustering", "Topic Modeling"]
 
 
+PERSIST_KEYS = ["ctl_type", "ctl_model", "ctl_k", "ctl_dates", "ctl_ratings"]
+
+
 def init_state():
+    """Isi nilai awal + pulihkan nilai yang tidak valid (mis. None setelah pindah halaman)."""
     ss = st.session_state
-    ss.setdefault("ctl_type", "Clustering")
-    ss.setdefault("ctl_model", "K-Means")
-    ss.setdefault("ctl_k", D.final_k(ss["ctl_model"]))
-    ss.setdefault("ctl_dates", D.date_bounds())
-    ss.setdefault("ctl_ratings", [1, 2, 3, 4, 5])
+    if ss.get("ctl_type") not in C.MODELS_BY_TYPE:
+        ss["ctl_type"] = "Clustering"
+    if ss.get("ctl_model") not in C.MODELS_BY_TYPE[ss["ctl_type"]]:
+        ss["ctl_model"] = C.MODELS_BY_TYPE[ss["ctl_type"]][0]
+    if ss.get("ctl_k") not in D.k_options(ss["ctl_model"]):
+        ss["ctl_k"] = D.final_k(ss["ctl_model"])
+    if not ss.get("ctl_dates"):
+        ss["ctl_dates"] = D.date_bounds()
+    if ss.get("ctl_ratings") is None:
+        ss["ctl_ratings"] = [1, 2, 3, 4, 5]
+
+
+def persist_widget_state(keys=PERSIST_KEYS):
+    """Streamlit menghapus state widget yang tidak tampil di halaman aktif.
+    Menulis ulang nilainya di awal setiap run membuat nilai itu bertahan saat pindah halaman."""
+    ss = st.session_state
+    for k in keys:
+        if k in ss:
+            ss[k] = ss[k]
 
 
 def _on_type():
     ss = st.session_state
+    if ss.get("ctl_type") not in C.MODELS_BY_TYPE:
+        ss["ctl_type"] = "Clustering"
     ss["ctl_model"] = C.MODELS_BY_TYPE[ss["ctl_type"]][0]
     ss["ctl_k"] = D.final_k(ss["ctl_model"])
 
 
 def _on_model():
-    st.session_state["ctl_k"] = D.final_k(st.session_state["ctl_model"])
+    ss = st.session_state
+    if ss.get("ctl_model") not in C.MODEL_META:
+        ss["ctl_model"] = C.MODELS_BY_TYPE[ss.get("ctl_type", "Clustering")][0]
+    ss["ctl_k"] = D.final_k(ss["ctl_model"])
 
 
 def get_state() -> dict:

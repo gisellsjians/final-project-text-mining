@@ -68,15 +68,12 @@ def distribution_card(summary: pd.DataFrame, model: str, k: int, key: str):
         if summary.empty:
             note("Tidak ada data pada filter ini.")
             return
-        c1, c2 = st.columns([1, 1.35], vertical_alignment="center", gap="small")
-        with c1:
-            charts.show(charts.donut(summary, colors, str(k), unit), key=f"donut_{key}")
-        with c2:
-            items = "".join(
-                f'<div class="lg-row"><span class="dot" style="background:{colors[r.cluster]}"></span>'
-                f'<span class="lg-name" title="{esc(r.nama)}">{esc(r.nama)}</span>'
-                f'<b>{fmt_num(r.pct, 1)}%</b></div>' for r in summary.sort_values("pct", ascending=False).itertuples())
-            html(f'<div class="legend-list">{items}</div>')
+        items = "".join(
+            f'<div class="lg-row"><span class="dot" style="background:{colors[r.cluster]}"></span>'
+            f'<span class="lg-name" title="{esc(r.nama)}">{esc(r.nama)}</span>'
+            f'<b>{fmt_num(r.pct, 1)}%</b></div>' for r in summary.sort_values("pct", ascending=False).itertuples())
+        html(f'<div class="donut-wrap">{charts.donut_svg(summary, colors, str(k), unit)}'
+             f'<div class="legend-list">{items}</div></div>')
 
 
 # ------------------------------------------------------------------ kata kunci
@@ -87,16 +84,17 @@ def keywords_card(summary: pd.DataFrame, model: str, k: int, key: str, n_words: 
                     icon="search", color=C.COLORS["teal"])
         if summary.empty:
             return
-        boxes = []
-        for r in summary.itertuples():
+        rows = []
+        for r in summary.sort_values("n", ascending=False).itertuples():
             c = colors[r.cluster]
-            words = ", ".join(r.kata[:n_words]) if isinstance(r.kata, list) else ""
-            boxes.append(f'<div class="kw-box" style="--c:{c};background:{D.hex_alpha(c, .08)}">'
-                         f'<div class="kw-k" style="color:{c}">{unit} {r.cluster}</div>'
-                         f'<div class="kw-name">{esc(r.nama)}</div><div class="kw-words">{esc(words)}</div></div>')
+            words = r.kata[:n_words] if isinstance(r.kata, list) else []
+            chips = "".join(f'<span class="kw-chip{" main" if i == 0 else ""}">{esc(w)}</span>' for i, w in enumerate(words))
+            rows.append(f'<div class="kw-row" style="--c:{c};--c-soft:{D.hex_alpha(c, .10)};--c-line:{D.hex_alpha(c, .30)}">'
+                        f'<div class="kw-line"><span class="kw-badge">{unit} {r.cluster}</span><b>{esc(r.nama)}</b></div>'
+                        f'<div class="kw-chips">{chips}<span class="kw-n">{fmt_int(r.n)} <small>ulasan · {fmt_num(r.pct, 1)}%</small></span></div></div>')
         big = summary.loc[summary["n"].idxmax()]
         coh = summary.loc[summary["npmi"].idxmax()] if summary["npmi"].notna().any() else big
-        html(f'<div class="kw-grid">{"".join(boxes)}</div>'
+        html(f'<div class="kw-list">{"".join(rows)}</div>'
              f'<div class="kw-foot"><div><span>{unit} terbesar</span><b>{unit} {big.cluster} – {fmt_int(big.n)} ulasan</b></div>'
              f'<div><span>Paling koheren (NPMI)</span><b>{esc(coh.nama)} · {fmt_num(coh.npmi)}</b></div></div>')
 

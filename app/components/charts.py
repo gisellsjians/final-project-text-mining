@@ -208,3 +208,28 @@ def grouped_bars(df: pd.DataFrame, cat_col: str, metrics: list[tuple[str, str]],
     style(fig, height, legend_bottom=True)
     fig.update_yaxes(range=[0, 1.12])
     return fig
+
+
+def donut_svg(summary: pd.DataFrame, colors: dict, center_value: str, center_label: str,
+              size: int = 158, thickness: int = 20) -> str:
+    """Donat SVG murni: ukurannya pasti, tidak terpotong kolom sempit; tooltip lewat <title>."""
+    import html as _h
+    import math
+    r = (size - thickness) / 2 - 3
+    circ = 2 * math.pi * r
+    total = float(summary["n"].sum()) or 1.0
+    cx = cy = size / 2
+    segs, offset = [], 0.0
+    for row in summary.sort_values("pct", ascending=False).itertuples():
+        frac = row.n / total
+        length = max(frac * circ - 2.2, 0.6)          # celah tipis antar-segmen
+        segs.append(f'<circle class="seg" cx="{cx}" cy="{cy}" r="{r:.2f}" fill="none" stroke="{colors[row.cluster]}" '
+                    f'stroke-width="{thickness}" stroke-dasharray="{length:.2f} {circ - length:.2f}" '
+                    f'stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})">'
+                    f'<title>{_h.escape(row.nama)}: {f"{int(row.n):,}".replace(",", ".")} ulasan '
+                    f'({f"{frac * 100:.1f}".replace(".", ",")}%)</title></circle>')
+        offset += frac * circ
+    return (f'<svg class="donut" viewBox="0 0 {size} {size}" role="img" aria-label="Distribusi">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r:.2f}" fill="none" stroke="#EEF3F9" stroke-width="{thickness}"/>'
+            f'{"".join(segs)}<text x="{cx}" y="{cy + 4}" text-anchor="middle" class="d-val">{center_value}</text>'
+            f'<text x="{cx}" y="{cy + 22}" text-anchor="middle" class="d-lab">{center_label}</text></svg>')

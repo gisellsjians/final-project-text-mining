@@ -44,7 +44,7 @@ def profile_cards(summary, model, k):
                f'<i style="width:{r.net}%;background:{C.SENTIMENT_COLORS["netral"]}"></i>'
                f'<i style="width:{r.pos}%;background:{C.SENTIMENT_COLORS["positif"]}"></i></div>')
         chips = "".join(chip(w, c) for w in (r.kata[:6] if isinstance(r.kata, list) else []))
-        cards.append(f'<div class="pf" style="--c:{c}"><div class="pf-k">{unit} {r.cluster} · {fmt_num(r.pct, 1)}% data</div>'
+        cards.append(f'<div class="pf" style="--c:{c}"><div class="pf-k"><span class="dot" style="background:{c};width:9px;height:9px"></span>{unit} {r.cluster} · {fmt_num(r.pct, 1)}% data</div>'
                      f'<div class="pf-name">{esc(r.nama)}</div><div class="pf-stats">'
                      f'<div><span>Ulasan</span><b>{fmt_int(r.n)}</b></div>'
                      f'<div><span>Rating</span><b>{fmt_num(r.rating, 2)}</b></div>'

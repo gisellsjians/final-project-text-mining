@@ -76,7 +76,8 @@ def render():
     st.markdown(_src_icon_css(), unsafe_allow_html=True)
     with card("input"):
         card_header("Input & Sumber Data", "Pilih sumber data dan lakukan analisis.", icon="database")
-        src = st.segmented_control("Sumber data", SOURCES, key="inp_src", required=True, default=SOURCES[0],
+        st.session_state.setdefault("inp_src", SOURCES[0])
+        src = st.segmented_control("Sumber data", SOURCES, key="inp_src", required=True,
                                    label_visibility="collapsed")
         model = _active_model()
         ss = st.session_state

@@ -22,7 +22,7 @@ st.set_page_config(
 )
 
 from components import footer, sidebar  # noqa: E402
-from components.control_panel import init_state  # noqa: E402
+from components.control_panel import init_state, persist_widget_state  # noqa: E402
 from views import clustering, evaluation, explorer, export, overview, settings, topic_modeling  # noqa: E402
 
 PAGES = {
@@ -46,6 +46,8 @@ def main():
     st.session_state.setdefault("set_marker", 5)
     st.session_state.setdefault("set_proj", "PCA")
     st.session_state.setdefault("inp_show_steps", True)
+    persist_widget_state(["ctl_type", "ctl_model", "ctl_k", "ctl_dates", "ctl_ratings",
+                          "set_sample", "set_marker", "set_proj", "inp_show_steps", "inp_text", "inp_src"])
     init_state()
     sidebar.render()
     PAGES.get(st.session_state.get("page", "overview"), overview.render)()
