@@ -9,8 +9,43 @@ from components import charts
 from components.ui import card, card_header, chip, esc, fmt_int, fmt_num, html, html_table, note
 from core import config as C
 from core import data as D
+from core import dataset as DS
 
 PROJ = ["PCA", "UMAP"]
+
+
+def _load_research_cb():
+    DS.load_research()
+    st.session_state.pop("result", None)
+
+
+def _go_overview_cb():
+    st.session_state["page"] = "overview"
+
+
+def waiting_notice(key: str, what: str = "Hasil analisis", show_overview_button: bool = True) -> None:
+    """Satu kartu peringatan pengganti seluruh isi halaman sebelum dataset dipilih."""
+    from components.icons import svg
+    with card(f"empty_cta_{key}" if key else "empty_cta"):
+        c1, c2 = st.columns([3, 1.15], vertical_alignment="center")
+        with c1:
+            html(f'<div class="cta"><span class="cta-ico">{svg("alert", 22)}</span><div>'
+                 f'<b>Masukkan data terlebih dahulu</b><span>{what} akan muncul di sini setelah kamu mengunggah file '
+                 f'ulasan, mengambil sampel acak, atau memuat dataset penelitian di <i>Dashboard Overview</i>, lalu '
+                 f'menekan <i>Analisis Sekarang</i>.</span></div></div>')
+        with c2:
+            st.button("Muat dataset penelitian", type="primary", width="stretch", key=f"btn_cta_research_{key}",
+                      on_click=_load_research_cb)
+            if show_overview_button:
+                st.button("Ke Dashboard Overview", width="stretch", key=f"btn_cta_overview_{key}", on_click=_go_overview_cb)
+
+
+def require_dataset(key: str, what: str) -> bool:
+    """True bila dataset sudah ada. Bila belum, tampilkan peringatan dan kembalikan False."""
+    if DS.get():
+        return True
+    waiting_notice(key, what)
+    return False
 
 
 def active_filter_text(state: dict) -> str:
@@ -135,17 +170,26 @@ def evaluation_card(summary: pd.DataFrame, model: str, k: int, key: str):
 
 
 # ------------------------------------------------------------------ word cloud
-@st.cache_resource(show_spinner="Menyiapkan matriks TF-IDF acuan…")
-def _tfidf_matrix():
+@st.cache_resource(show_spinner=False)
+def _tfidf_vectorizer():
     import joblib, sys, warnings
     if str(C.SRC_DIR) not in sys.path:
         sys.path.append(str(C.SRC_DIR))
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         vec = joblib.load(C.MODELS / "vectorizers" / "TFIDF.joblib")
-    d = D.reviews()
-    R = vec.transform(d["text_clean"].tolist())
-    return d["doc_id"].values, R, np.asarray(vec.get_feature_names_out())
+    return vec, np.asarray(vec.get_feature_names_out())
+
+
+def _tfidf_matrix():
+    """Matriks TF-IDF acuan untuk dataset aktif (disimpan di objek dataset agar dihitung sekali)."""
+    ds = DS.get()
+    vec, vocab = _tfidf_vectorizer()
+    if ds is None:
+        return vec.transform(D.reviews()["text_clean"].tolist()), vocab
+    if "_tfidf" not in ds:
+        ds["_tfidf"] = vec.transform(ds["df"]["text_clean"].tolist())
+    return ds["_tfidf"], vocab
 
 
 def _font_path():
@@ -157,15 +201,15 @@ def _font_path():
         return None
 
 
-@st.cache_data(show_spinner=False)
-def wordcloud_png(model: str, k: int, cluster: int, color: str) -> bytes | None:
+@st.cache_data(show_spinner=False, max_entries=64)
+def wordcloud_png(model: str, k: int, cluster: int, color: str, token: str = "") -> bytes | None:
     """Ukuran kata = selisih rata-rata TF-IDF cluster vs rata-rata global (bobot sama dengan notebook 05)."""
     try:
         from wordcloud import WordCloud
     except ImportError:
         return None
-    ids, R, vocab = _tfidf_matrix()
-    lab = D.reviews()[D.label_column(model, k)].values
+    R, vocab = _tfidf_matrix()
+    lab = DS.active_df()[D.label_column(model, k)].values
     mask = lab == cluster
     if mask.sum() == 0:
         return None
@@ -201,12 +245,15 @@ def wordcloud_card(model: str, k: int, key: str):
                              format_func=lambda i: f"{unit} {i} · {names[i]}")
         c1, c2 = st.columns([1.45, 1], gap="large")
         with c1:
-            png = wordcloud_png(model, k, int(c), colors[c])
+            ds = DS.get()
+            png = wordcloud_png(model, k, int(c), colors[c], ds["token"] if ds else "penelitian")
             if png:
                 st.image(png, width="stretch")
             else:
                 note("Paket <code>wordcloud</code> belum terpasang (pip install wordcloud).", "warn")
         with c2:
-            src = "ulasan representatif (notebook 05)" if model == "K-Means" and k == D.final_k(model) else "contoh acak"
+            ds = DS.get()
+            src = ("ulasan representatif (notebook 05)" if model == "K-Means" and k == D.final_k(model)
+                   and (not ds or ds["kind"] == "penelitian") else "contoh acak")
             html(f'<div class="mini-label">Contoh ulasan · {src}</div>' +
                  "".join(review_quote(r, t) for r, t in _representative(model, k, int(c), 3)))

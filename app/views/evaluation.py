@@ -7,6 +7,8 @@ from components import charts, header
 from components.ui import card, card_header, esc, fmt_int, fmt_num, html, html_table, note
 from core import config as C
 from core import data as D
+from core import dataset as DS
+from views import common
 
 MODEL_COLORS = {"K-Means": C.COLORS["blue"], "AHC": C.COLORS["orange"], "NMF": C.COLORS["purple"], "LDA": C.COLORS["teal"]}
 
@@ -56,7 +58,11 @@ def tab_sentiment():
     with c1:
         model = st.segmented_control("Model", list(MODEL_COLORS), key="ev_sent_model", required=True, default="K-Means")
         k = D.final_k(model)
-        s = D.cluster_summary(D.reviews(), model, k)
+        ds = DS.get()
+        use_active = ds is not None and ds["has_rating"]
+        s = D.cluster_summary(ds["df"] if use_active else D.reviews(), model, k)
+        if ds is not None and not use_active:
+            note("Dataset aktif tidak punya kolom rating; matriks ini memakai dataset penelitian.", "info")
         mat = s.set_index(s.apply(lambda r: f"{r.cluster} · {r.nama[:30]}", axis=1))[["neg", "net", "pos"]]
         mat.columns = ["Negatif", "Netral", "Positif"]
         charts.show(charts.heatmap(mat, colorscale=[[0, "#F7FAFE"], [.5, "#9CC9EE"], [1, "#0B315B"]], fmt=".0f",
@@ -188,6 +194,8 @@ def render():
     header.render("Evaluasi Model &", "Skenario Pengujian",
                   "Ringkasan seluruh skenario: praproses, representasi teks, tuning, variasi K, dan perbandingan algoritma.",
                   eyebrow="EVALUASI & SKENARIO", crumb="Evaluasi & Skenario", compact=True)
+    if not common.require_dataset("ev", "Evaluasi model dan skenario pengujian"):
+        return
     pipeline()
     st.write("")
     with card("ev_tabs"):

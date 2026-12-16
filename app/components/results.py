@@ -12,21 +12,27 @@ from core import predictor as P
 
 def _representative(model: str, k: int, cluster: int, n: int = 3) -> list[tuple[int, str]]:
     """Ulasan representatif dari notebook 05 (K-Means final); model lain: contoh acak dari cluster itu."""
-    if model == "K-Means" and k == D.final_k(model):
+    from core import dataset as DS
+    ds = DS.get()
+    if model == "K-Means" and k == D.final_k(model) and (not ds or ds["kind"] == "penelitian"):
         r = D.read_result("evaluasi_ulasan_representatif")
         r = r[r["cluster"] == cluster]
         if len(r):
             return [(int(x.rating), x.ulasan) for x in r.head(n).itertuples()]
-    d = D.reviews()
-    sub = d[d[D.label_column(model, k)] == cluster]
+    d = DS.active_df()
+    col = D.label_column(model, k)
+    if col not in d:
+        return []
+    sub = d[d[col] == cluster]
     if sub.empty:
         return []
     s = sub.sample(min(n, len(sub)), random_state=1)
-    return [(int(x.score), x.content) for x in s.itertuples()]
+    rating = s["score"] if "score" in s else [None] * len(s)
+    return [(None if pd.isna(r) else int(r), t) for r, t in zip(rating, s["content"])]
 
 
-def review_quote(rating: int, text: str) -> str:
-    stars = f'<span class="stars">{"★" * rating}<i>{"★" * (5 - rating)}</i></span>'
+def review_quote(rating, text: str) -> str:
+    stars = f'<span class="stars">{"★" * rating}<i>{"★" * (5 - rating)}</i></span>' if rating else ""
     return f'<div class="quote">{stars}<div>{esc(text)}</div></div>'
 
 

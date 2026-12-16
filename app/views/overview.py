@@ -13,23 +13,6 @@ from core import dataset as DS
 from views import common
 
 
-def _waiting_notice():
-    """Sebelum ada data: hanya peringatan + tombol cepat, tanpa kartu grafik."""
-    with card("empty_cta"):
-        c1, c2 = st.columns([3, 1.1], vertical_alignment="center")
-        with c1:
-            html(f'<div class="cta"><span class="cta-ico">{svg("alert", 22)}</span><div>'
-                 f'<b>Masukkan data terlebih dahulu</b><span>Hasil analisis (ringkasan, visualisasi klaster, distribusi, '
-                 f'kata kunci, evaluasi, dan insight) akan muncul di sini setelah kamu mengunggah file ulasan, '
-                 f'mengambil sampel acak, atau memuat dataset penelitian, lalu menekan <i>Analisis Sekarang</i>.'
-                 f'</span></div></div>')
-        with c2:
-            if st.button("Muat dataset penelitian", type="primary", width="stretch", key="btn_cta_research"):
-                DS.load_research()
-                st.session_state.pop("result", None)
-                st.rerun()
-
-
 def _pop_in_once():
     """Animasi muncul hanya pada run pertama setelah dataset dianalisis (bukan setiap klik)."""
     if st.session_state.pop("_ds_fresh", False):
@@ -65,7 +48,8 @@ def render():
     k = state["k"] if ds and ds["kind"] == "penelitian" else D.final_k(model)
 
     if not ds:
-        _waiting_notice()
+        common.waiting_notice("", "Hasil analisis (ringkasan, visualisasi klaster, distribusi, kata kunci, evaluasi, dan insight)",
+                              show_overview_button=False)
         return
 
     _pop_in_once()

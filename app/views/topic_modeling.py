@@ -9,6 +9,7 @@ from components.control_panel import get_state
 from components.ui import card, card_header, fmt_int, fmt_num, note, section_title
 from core import config as C
 from core import data as D
+from core import dataset as DS
 from core import predictor as P
 from views import common
 from views.clustering import profile_cards, toolbar, variation_section
@@ -34,13 +35,30 @@ def word_weight_chart(words, weights, color):
     return fig
 
 
-def mixing_chart(model: str, k: int, colors: dict, names: dict) -> go.Figure | None:
-    dt = D.read_result(f"doc_topic_{model.lower()}")
-    if dt.empty:
+def doc_topic_matrix(model: str) -> np.ndarray | None:
+    """Proporsi topik per ulasan: file notebook untuk dataset penelitian, hitung dari model untuk data unggahan."""
+    ds = DS.get()
+    if ds is None:
         return None
-    W = dt.drop(columns=["doc_id"]).values
+    if ds["kind"] == "penelitian":
+        dt = D.read_result(f"doc_topic_{model.lower()}")
+        W = dt.drop(columns=["doc_id"]).values if len(dt) else None
+    else:
+        key = f"_W_{model}"
+        if key not in ds:
+            m = P.engine()["models"][model]
+            ds[key] = m["model"].transform(m["vectorizer"].transform(ds["df"]["text_clean"].tolist()))
+        W = ds[key]
+    if W is None:
+        return None
     s = W.sum(1, keepdims=True)
-    W = np.divide(W, s, out=np.zeros_like(W), where=s > 0)
+    return np.divide(W, s, out=np.zeros_like(W, dtype=float), where=s > 0)
+
+
+def mixing_chart(model: str, k: int, colors: dict, names: dict):
+    W = doc_topic_matrix(model)
+    if W is None:
+        return None
     avg = W.mean(0) * 100
     dom = np.bincount(W.argmax(1), minlength=W.shape[1]) / len(W) * 100
     purity = np.sort(W, 1)[:, -1]
@@ -63,11 +81,13 @@ def render():
     header.render("Pemodelan Topik", "NMF & LDA",
                   "Topik apa yang paling sering dibicarakan pengguna, dan bagaimana porsinya berubah dari bulan ke bulan.",
                   eyebrow="TOPIC MODELING ANALYSIS", crumb="Topic Modeling Analysis", compact=True)
+    if not common.require_dataset("tm", "Distribusi topik, bobot kata, tren bulanan, dan campuran topik"):
+        return
     state = get_state()
     model, k = toolbar(C.MODELS_BY_TYPE["Topic Modeling"], "tm", state)
     unit = C.MODEL_META[model]["unit"]
     names, colors = D.cluster_names(model, k), D.color_map(model, k)
-    df = D.filter_reviews(D.reviews(), state["dates"], state["ratings"])
+    df = D.filter_reviews(DS.active_df(), state["dates"], state["ratings"])
     summ = D.cluster_summary(df, model, k)
     met = D.model_metrics(model, k)
     is_final = k == D.final_k(model)
@@ -113,12 +133,16 @@ def render():
     with card("tm_trend"):
         h1, h2 = st.columns([2, 1], vertical_alignment="center")
         with h1:
-            card_header("Tren Topik Bulanan", "Porsi tiap topik per bulan (Jun 2023 – Mei 2024).", icon="trend")
+            card_header("Tren Topik Bulanan", "Porsi tiap topik per bulan pada dataset aktif.", icon="trend")
         with h2:
             mode = st.segmented_control("Skala", ["Porsi (%)", "Jumlah"], key="tm_trend_mode", required=True,
                                         default="Porsi (%)", label_visibility="collapsed", width="stretch")
-        charts.show(charts.monthly_trend(df, D.label_column(model, k), names, colors, "Topik",
-                                         share=mode == "Porsi (%)"), key="tm_trend_fig")
+        if "bulan" in df and df["bulan"].notna().any():
+            charts.show(charts.monthly_trend(df.dropna(subset=["bulan"]), D.label_column(model, k), names, colors, "Topik",
+                                             share=mode == "Porsi (%)"), key="tm_trend_fig")
+        else:
+            note("Dataset aktif tidak punya kolom tanggal, jadi tren bulanan tidak bisa ditampilkan. "
+                 "Pilih kolom tanggal saat mengunggah file.", "warn")
 
     c1, c2 = st.columns([1.15, 1], gap="medium")
     with c1:

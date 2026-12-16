@@ -438,7 +438,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--blue) !importa
   .kw-foot { grid-template-columns: 1fr; }
 }
 /* ---------------------------------------------------------- menunggu data & dataset aktif */
-.st-key-card_empty_cta { background: linear-gradient(100deg, #FFF6EA, #fff 70%); border-color: #F5DDBE; margin-top: .4rem; }
+[class*="st-key-card_empty_cta"] { background: linear-gradient(100deg, #FFF6EA, #fff 70%); border-color: #F5DDBE; margin-top: .4rem; }
 .cta { display: flex; align-items: center; gap: .85rem; }
 .cta-ico .ico, .cta-ico svg { color: #fff; stroke: #fff; }
 .cta-ico { width: 44px; height: 44px; border-radius: 12px; background: #F2A65A; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; }

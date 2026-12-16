@@ -7,6 +7,8 @@ Dashboard Overview baru terisi setelah pengguna memilih data:
                 (notebook 02/04) -> label dari keempat model tersimpan (tanpa pelatihan ulang).
 Hasil uji: data mentah 26.261 baris -> 15.149 ulasan, label K-Means identik dengan label_model.csv.
 """
+import uuid
+
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -33,7 +35,7 @@ def load_research():
     """Pakai dataset notebook beserta label tersimpan (instan, semua skenario K tersedia)."""
     df = D.reviews()
     st.session_state[SESSION_KEY] = {
-        "kind": "penelitian", "name": "Dataset penelitian (notebook 01–05)", "df": df,
+        "kind": "penelitian", "name": "Dataset penelitian (notebook 01–05)", "df": df, "token": "penelitian",
         "funnel": {"diunggah": D.raw_count(), "dianalisis": len(df)}, "has_rating": True, "has_date": True,
     }
     st.session_state["_ds_fresh"] = True
@@ -95,7 +97,7 @@ def build(texts: list[str], name: str, ratings=None, dates=None, n_uploaded: int
         if xy is not None:
             df.loc[idx, "pca_x"], df.loc[idx, "pca_y"] = xy[:, 0], xy[:, 1]
 
-    ds = {"kind": "unggahan", "name": name, "df": df, "funnel": funnel,
+    ds = {"kind": "unggahan", "name": name, "df": df, "funnel": funnel, "token": uuid.uuid4().hex,
           "has_rating": "score" in df and df["score"].notna().any(),
           "has_date": "at" in df and df["at"].notna().any(), "notebook_filter": notebook_filter}
     st.session_state[SESSION_KEY] = ds
@@ -110,3 +112,8 @@ def k_options(model: str) -> list[int]:
     if ds and ds["kind"] == "penelitian":
         return D.k_options(model)
     return [D.final_k(model)]
+
+def active_df() -> pd.DataFrame:
+    """DataFrame dataset aktif; bila belum ada, data penelitian (dipakai fitur yang tidak butuh dataset, mis. prediksi 1 ulasan)."""
+    ds = get()
+    return ds["df"] if ds else D.reviews()

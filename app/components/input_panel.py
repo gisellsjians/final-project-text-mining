@@ -62,11 +62,16 @@ def _read_upload(f) -> pd.DataFrame:
     if f.name.lower().endswith((".xlsx", ".xls")):
         return pd.read_excel(f)
     raw = f.getvalue()
-    for enc in ("utf-8", "latin-1"):
-        try:
-            return pd.read_csv(io.BytesIO(raw), encoding=enc, sep=None, engine="python")
-        except Exception:
-            continue
+    # 1) deteksi pemisah otomatis (koma/titik koma/tab); 2) cadangan: pemisah koma biasa
+    #    (deteksi otomatis gagal untuk CSV satu kolom karena tidak ada pemisah yang bisa ditebak)
+    for enc in ("utf-8", "utf-8-sig", "latin-1"):
+        for kw in ({"sep": None, "engine": "python"}, {}):
+            try:
+                df = pd.read_csv(io.BytesIO(raw), encoding=enc, **kw)
+                if len(df.columns):
+                    return df
+            except Exception:
+                continue
     raise ValueError("File tidak dapat dibaca sebagai CSV.")
 
 

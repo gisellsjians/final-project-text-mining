@@ -6,6 +6,7 @@ from components.control_panel import get_state
 from components.ui import card, card_header, chip, esc, fmt_int, fmt_num, html, html_table, note, section_title
 from core import config as C
 from core import data as D
+from core import dataset as DS
 from views import common
 
 MODEL_COLORS = {"K-Means": C.COLORS["blue"], "AHC": C.COLORS["orange"]}
@@ -21,7 +22,7 @@ def toolbar(models: list[str], key: str, state: dict) -> tuple[str, int]:
                                          width="stretch")
         unit = C.MODEL_META[model]["unit"]
         fk = D.final_k(model)
-        opts = D.k_options(model)
+        opts = DS.k_options(model)
         kkey = f"{key}_k_{model}"
         with c2:
             k = st.selectbox(f"Jumlah {unit}", opts, index=opts.index(fk), key=kkey,
@@ -39,7 +40,7 @@ def profile_cards(summary, model, k):
     cards = []
     for r in summary.itertuples():
         c = colors[r.cluster]
-        bar = (f'<div class="pf-bar" title="Negatif {r.neg:.0f}% · Netral {r.net:.0f}% · Positif {r.pos:.0f}%">'
+        bar = "" if r.neg != r.neg else (f'<div class="pf-bar" title="Negatif {r.neg:.0f}% · Netral {r.net:.0f}% · Positif {r.pos:.0f}%">'
                f'<i style="width:{r.neg}%;background:{C.SENTIMENT_COLORS["negatif"]}"></i>'
                f'<i style="width:{r.net}%;background:{C.SENTIMENT_COLORS["netral"]}"></i>'
                f'<i style="width:{r.pos}%;background:{C.SENTIMENT_COLORS["positif"]}"></i></div>')
@@ -100,10 +101,12 @@ def render():
     header.render("Pengelompokan Ulasan", "K-Means & AHC",
                   "Profil setiap klaster: ukuran, kata kunci, sentimen, dan contoh ulasan.",
                   eyebrow="CLUSTERING ANALYSIS", crumb="Clustering Analysis", compact=True)
+    if not common.require_dataset("cl", "Profil klaster, visualisasi, sentimen, dan word cloud"):
+        return
     state = get_state()
     model, k = toolbar(C.MODELS_BY_TYPE["Clustering"], "cl", state)
     unit = C.MODEL_META[model]["unit"]
-    df = D.filter_reviews(D.reviews(), state["dates"], state["ratings"])
+    df = D.filter_reviews(DS.active_df(), state["dates"], state["ratings"])
     summ = D.cluster_summary(df, model, k)
     met = D.model_metrics(model, k)
 
@@ -131,7 +134,11 @@ def render():
         with card("sent_cl"):
             card_header(f"Sentimen per {unit}", "Persentase ulasan negatif / netral / positif (dari rating).",
                         icon="bar", color=C.COLORS["green"])
-            charts.show(charts.sentiment_stacked(summ), key="sent_cl_fig")
+            if summ["neg"].isna().all():
+                note("Dataset aktif tidak punya kolom rating, jadi komposisi sentimen tidak bisa dihitung. "
+                     "Pilih kolom rating saat mengunggah file untuk menampilkan grafik ini.", "warn")
+            else:
+                charts.show(charts.sentiment_stacked(summ), key="sent_cl_fig")
             note("Sentimen <b>tidak dipakai</b> saat clustering. Grafik ini menunjukkan apakah klaster terbentuk "
                  "berdasarkan topik (semua klaster keluhan sama-sama negatif) atau hanya memisahkan positif–negatif.")
 
