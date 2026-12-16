@@ -144,9 +144,3 @@ def render():
                 st.image(str(p), width="stretch")
 
     variation_section("cluster")
-    figs = [f for f in ("ghisele_variasi_K_metrik.png", "ghisele_variasi_K_elbow_silhouette_perplexity.png",
-                        "variasi_cluster_stabilitas.png") if D.figure_path(f)]
-    if figs:
-        with st.expander("Gambar asli dari notebook 03"):
-            for f in figs:
-                st.image(str(D.figure_path(f)), caption=f, width="stretch")
