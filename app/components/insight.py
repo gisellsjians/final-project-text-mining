@@ -50,14 +50,6 @@ def build_insights(summary: pd.DataFrame, unit: str) -> list[str]:
     return items
 
 
-def render_empty():
-    html(f'<div class="insight-panel"><div class="ins-head"><span class="ins-bulb">{svg("bulb", 22)}</span>'
-         f'<span>Insight Utama</span></div>'
-         + insight_item("info", "Menunggu data", "Insight dihitung otomatis setelah dataset dianalisis: klaster "
-                        "terbesar, isu paling negatif, dan kekuatan aplikasi.", C.COLORS["muted"])
-         + '<div class="ins-skel"><i></i><i></i><i></i></div></div>')
-
-
 def render(summary: pd.DataFrame, unit: str, footnote: str = ""):
     items = "".join(build_insights(summary, unit))
     icon = C.IMG / "app_icon_bca_mobile.png"

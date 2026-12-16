@@ -36,6 +36,7 @@ def load_research():
         "kind": "penelitian", "name": "Dataset penelitian (notebook 01–05)", "df": df,
         "funnel": {"diunggah": D.raw_count(), "dianalisis": len(df)}, "has_rating": True, "has_date": True,
     }
+    st.session_state["_ds_fresh"] = True
     _reset_filters(df)
 
 
@@ -98,6 +99,7 @@ def build(texts: list[str], name: str, ratings=None, dates=None, n_uploaded: int
           "has_rating": "score" in df and df["score"].notna().any(),
           "has_date": "at" in df and df["at"].notna().any(), "notebook_filter": notebook_filter}
     st.session_state[SESSION_KEY] = ds
+    st.session_state["_ds_fresh"] = True
     _reset_filters(df)
     return ds
 

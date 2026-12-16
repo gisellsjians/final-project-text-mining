@@ -72,19 +72,6 @@ def scatter_card(df: pd.DataFrame, model: str, k: int, key: str, new_points=None
                    f"mewakili jarak sebenarnya di 100 dimensi.{extra}")
 
 
-# ------------------------------------------------------------------ keadaan kosong
-def empty_card(key: str, title: str, subtitle: str, icon: str, color: str, height: int = 260,
-               message: str = "Belum ada data"):
-    """Kartu placeholder sebelum dataset dipilih (struktur sama dengan kartu aslinya)."""
-    from components.icons import svg
-    with card(f"empty_{key}"):
-        card_header(title, subtitle, icon=icon, color=color)
-        html(f'<div class="empty-box" style="min-height:{height}px">'
-             f'<span class="empty-ico" style="color:{color};background:{D.hex_alpha(color, .10)}">{svg(icon, 22)}</span>'
-             f'<b>{message}</b><span>Pilih sumber data di kartu <i>Input &amp; Sumber Data</i> lalu klik '
-             f'<i>Analisis Sekarang</i>.</span></div>')
-
-
 # ------------------------------------------------------------------ distribusi + legenda
 def distribution_card(summary: pd.DataFrame, model: str, k: int, key: str):
     colors, unit = D.color_map(model, k), C.MODEL_META[model]["unit"]

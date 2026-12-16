@@ -13,41 +13,35 @@ from core import dataset as DS
 from views import common
 
 
-def _empty_dashboard(model: str, unit: str):
+def _waiting_notice():
+    """Sebelum ada data: hanya peringatan + tombol cepat, tanpa kartu grafik."""
     with card("empty_cta"):
         c1, c2 = st.columns([3, 1.1], vertical_alignment="center")
         with c1:
-            html(f'<div class="cta"><span class="cta-ico">{svg("database", 22)}</span><div>'
-                 f'<b>Dashboard masih kosong</b><span>Unggah file ulasan (CSV/XLSX), ambil sampel acak, atau muat '
-                 f'dataset penelitian untuk mengisi seluruh kartu di bawah.</span></div></div>')
+            html(f'<div class="cta"><span class="cta-ico">{svg("alert", 22)}</span><div>'
+                 f'<b>Masukkan data terlebih dahulu</b><span>Hasil analisis (ringkasan, visualisasi klaster, distribusi, '
+                 f'kata kunci, evaluasi, dan insight) akan muncul di sini setelah kamu mengunggah file ulasan, '
+                 f'mengambil sampel acak, atau memuat dataset penelitian, lalu menekan <i>Analisis Sekarang</i>.'
+                 f'</span></div></div>')
         with c2:
             if st.button("Muat dataset penelitian", type="primary", width="stretch", key="btn_cta_research"):
                 DS.load_research()
                 st.session_state.pop("result", None)
                 st.rerun()
-    kpi.render([
-        {"icon": "users", "label": "Total Ulasan Dianalisis", "value": "—", "color": C.COLORS["royal"], "decor": "wave",
-         "desc": "menunggu data"},
-        {"icon": "scatter", "label": f"Jumlah {unit}", "value": "—", "color": C.COLORS["purple"], "decor": "dots",
-         "desc": "menunggu data"},
-        {"icon": "star", "label": "Koherensi Topik (NPMI)", "value": "—", "color": C.COLORS["teal"], "decor": "bars",
-         "desc": "menunggu data"},
-        {"icon": "target", "label": "Stabilitas Subsampel", "value": "—", "color": C.COLORS["orange"], "decor": "ring",
-         "desc": "menunggu data"},
-    ])
-    st.write("")
-    left, mid, right = st.columns([1.22, 1.05, .82], gap="medium")
-    with left:
-        common.empty_card("scatter", "Visualisasi Klaster", "Pola kemiripan antar-ulasan.", "scatter", C.COLORS["blue"], 330)
-        common.empty_card("kw", "Kata Kunci Dominan", f"Kata paling khas di setiap {unit.lower()}.", "search",
-                          C.COLORS["teal"], 200)
-    with mid:
-        common.empty_card("dist", f"Distribusi {unit}", f"Proporsi ulasan per {unit.lower()}.", "pie",
-                          C.COLORS["purple"], 200)
-        common.empty_card("eval", "Ringkasan Evaluasi", "Ukuran, sentimen, dan koherensi tiap kelompok.", "award",
-                          C.COLORS["orange"], 200)
-    with right:
-        insight.render_empty()
+
+
+def _pop_in_once():
+    """Animasi muncul hanya pada run pertama setelah dataset dianalisis (bukan setiap klik)."""
+    if st.session_state.pop("_ds_fresh", False):
+        html('<style>'
+             '.st-key-card_dataset, .section-title, .kpi, .insight-panel, '
+             '[class*="st-key-card_scatter"], [class*="st-key-card_kw"], [class*="st-key-card_dist"], '
+             '[class*="st-key-card_eval"] { animation: popIn .55s cubic-bezier(.2,.7,.2,1) both; }'
+             '.kpi:nth-child(2) { animation-delay: .06s; } .kpi:nth-child(3) { animation-delay: .12s; } '
+             '.kpi:nth-child(4) { animation-delay: .18s; }'
+             '[class*="st-key-card_dist"], [class*="st-key-card_eval"] { animation-delay: .12s; }'
+             '.insight-panel { animation-delay: .2s; }'
+             '</style>')
 
 
 def render():
@@ -71,10 +65,10 @@ def render():
     k = state["k"] if ds and ds["kind"] == "penelitian" else D.final_k(model)
 
     if not ds:
-        section_title("Ringkasan Hasil Analisis", "Belum ada data. Pilih sumber data di atas.", icon="bar")
-        _empty_dashboard(model, unit)
+        _waiting_notice()
         return
 
+    _pop_in_once()
     results.dataset_card(ds, model)
 
     df = D.filter_reviews(ds["df"], state["dates"], state["ratings"])
