@@ -1,13 +1,13 @@
 # Text Clustering & Topic Modeling Ulasan BCA Mobile
 
-Proyek akhir mata kuliah Text Mining, Program Studi Sains Data, ITS.
+Proyek akhir mata kuliah Text Mining, Program Studi S1 Sains Data, Departemen Statistika, Institut Teknologi Sepuluh Nopember (2026).
 
 Proyek ini mengelompokkan ulasan Google Play aplikasi BCA Mobile ke dalam tema keluhan dan pujian menggunakan
 **clustering** (K-Means, AHC) dan **topic modeling** (NMF, LDA), lalu menyajikan hasilnya dalam prototipe
 dashboard **Streamlit**.
 
 **Sumber data:** ulasan BCA Mobile (Juni 2023 – Mei 2024), Martinus Juan Prasetyo (2024), Mendeley Data, V1,
-[https://data.mendeley.com/datasets/kgr7x9vs9v/1](https://data.mendeley.com/datasets/kgr7x9vs9v/1).
+DOI [10.17632/kgr7x9vs9v.1](https://doi.org/10.17632/kgr7x9vs9v.1).
 Lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` adalah hasil preprocessing oleh kelompok kami.
 
@@ -20,7 +20,7 @@ Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` 
 ---
 
 ## Daftar isi
-1. [Pembagian tugas & status](#pembagian-tugas--status)
+1. [Tim & pembagian tugas](#tim--pembagian-tugas)
 2. [Ringkasan hasil](#ringkasan-hasil)
 3. [Mulai cepat](#mulai-cepat)
 4. [Alur pengerjaan & notebook](#alur-pengerjaan--notebook)
@@ -33,14 +33,14 @@ Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` 
 
 ---
 
-## Pembagian tugas & status
+## Tim & pembagian tugas
 
-| Anggota | Tugas | Skenario pengujian | Status |
-|---|---|---|---|
-| Inessa | Data collection, preprocessing | Variasi tahapan preprocessing | ✅ Selesai (`notebooks/01_preprocessing.ipynb`, `src/preprocessing.py`) |
-| Elena | Representasi teks, evaluasi & analisis | Perbandingan metode ekstraksi fitur | ✅ Selesai (`notebooks/02_representasi_teks.ipynb`, `src/features.py`, `notebooks/05_evaluasi_analisis.ipynb`) |
-| Indy | Pemodelan | Tuning parameter, perbandingan algoritma | ✅ Selesai (`notebooks/04_pemodelan.ipynb`, `models/`) |
-| Ghisele | Streamlit | Variasi rasio data latih/uji, variasi jumlah K | ✅ Selesai (`app/`, `notebooks/03_skenario_variasi.ipynb`) |
+| Nama | NRP | Tahapan | Skenario pengujian | Berkas utama |
+|---|---|---|---|---|
+| Ghisele Valerin Sharent Milano | 5052241005 | Pengembangan prototipe Streamlit | Skenario 3: variasi jumlah cluster (K); Skenario 4: variasi jumlah topik | `app/`, `notebooks/03_skenario_variasi.ipynb` |
+| Kiranna Indy | 5052241014 | Pemodelan | Skenario 5: tuning parameter; Skenario 6: perbandingan algoritma | `notebooks/04_pemodelan.ipynb`, `models/` |
+| Elena Miska Faradisa | 5052241022 | Representasi teks / ekstraksi fitur; evaluasi dan analisis hasil | Skenario 2: perbandingan metode ekstraksi fitur | `notebooks/02_representasi_teks.ipynb`, `src/features.py`, `notebooks/05_evaluasi_analisis.ipynb` |
+| Inessa Regina Angelica Munda | 5052241037 | Pengumpulan data; text preprocessing | Skenario 1: variasi tahapan preprocessing | `notebooks/01_preprocessing.ipynb`, `src/preprocessing.py` |
 
 ---
 
@@ -49,8 +49,8 @@ Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` 
 | Model | Representasi | Jumlah cluster/topik | NPMI | Diversitas | Stabilitas subsampel | Cluster terbesar | Peringkat rata-rata |
 |---|---|---|---|---|---|---|---|
 | **K-Means** | `W2V_TFIDF` | 6 | **0,201** | 0,950 | **0,965** | 21,9% | **1,33** |
-| AHC | `W2V_TFIDF` | 4 | 0,188 | 1,000 | 0,468 | 41,9% | 2,33 |
-| NMF | `TFIDF` | 6 | 0,188 | 0,933 | 0,930 | 20,5% | 3,00 |
+| AHC | `W2V_TFIDF` | 4 | 0,1885 | **1,000** | 0,468 | 41,9% | 2,33 |
+| NMF | `TFIDF` | 6 | 0,1876 | 0,933 | 0,930 | 20,5% | 3,00 |
 | LDA | `BoW` | 12 | 0,110 | 0,942 | 0,538 | 14,7% | 3,33 |
 
 Sumber: `data/results/perbandingan_algoritma.csv` dan `data/results/konfigurasi_terbaik.json`.
@@ -71,7 +71,7 @@ Sumber: `data/results/perbandingan_algoritma.csv` dan `data/results/konfigurasi_
 | C4 | Indikator merah & jaringan | 1.101 (7,3%) | 75,2% |
 | C5 | OTP, SMS & pulsa | 3.122 (20,6%) | 79,0% |
 
-Ulasan negatif mendominasi data. Lima dari enam cluster berisi keluhan, dan hanya C3 yang berisi pujian. Keluhan utama berkisar pada **akses ke akun** (verifikasi wajah/KTP, OTP/SMS/pulsa, login/update) dan **keandalan transaksi** (saldo terpotong, mutasi). Pembahasan lengkapnya ada di bagian 10 notebook `05_evaluasi_analisis.ipynb`.
+Ulasan negatif mendominasi data. Lima dari enam cluster berisi keluhan, dan hanya C3 yang berisi pujian. Keluhan utama berkisar pada **akses ke akun** (verifikasi wajah/KTP, OTP/SMS/pulsa, login/update) dan **keandalan transaksi** (saldo terpotong, mutasi). Lima tema utama (verifikasi, OTP/SMS/pulsa, saldo, indikator merah, pujian) juga muncul sebagai topik tersendiri pada NMF dan LDA. Pembahasan lengkapnya ada di bagian 10 notebook `05_evaluasi_analisis.ipynb`.
 
 ---
 
@@ -106,15 +106,15 @@ Notebook 01 **tidak perlu dijalankan ulang**. Kalaupun dijalankan, notebook ini 
 
 ## Alur pengerjaan & notebook
 
-Semua notebook dijalankan dari folder `notebooks/` karena path data di dalamnya bersifat relatif.
+Semua notebook dijalankan dari folder `notebooks/` karena path data di dalamnya bersifat relatif. Urutan menjalankan: 01 → 02 → 03 → 04 → 05.
 
-| No | Notebook | Isi | Keluaran utama |
-|---|---|---|---|
-| 01 | `01_preprocessing.ipynb` | EDA, cleaning, normalisasi slang, stopword, stemming, 8 variasi preprocessing (V0–V7) | `data/processed/*.csv`, `src/preprocessing.py`, `src/stem_cache.json` |
-| 02 | `02_representasi_teks.ipynb` | BoW, TF-IDF, LSA, Word2Vec+TF-IDF dan perbandingannya | `data/results/representasi_*`, `models/vectorizers/` |
-| 03 | `03_skenario_variasi.ipynb` | Variasi jumlah cluster (K-Means, AHC) dan jumlah topik (NMF, LDA) | `data/results/variasi_cluster_*`, `variasi_topik_*` |
-| 04 | `04_pemodelan.ipynb` | Tuning parameter dan perbandingan algoritma | `models/*.joblib`, `label_model.csv`, `perbandingan_algoritma.csv`, `konfigurasi_terbaik.json` |
-| 05 | `05_evaluasi_analisis.ipynb` | Penentuan model terbaik, profil dan penamaan cluster, kontingensi sentimen, visualisasi | `data/results/evaluasi_*`, `data/results/figures/` |
+| No | Notebook | Isi | Skenario | Keluaran utama |
+|---|---|---|---|---|
+| 01 | `01_preprocessing.ipynb` | EDA, cleaning, normalisasi slang, stopword, stemming, 8 variasi preprocessing (V0–V7) | Skenario 1 | `data/processed/*.csv`, `src/preprocessing.py`, `src/stem_cache.json` |
+| 02 | `02_representasi_teks.ipynb` | BoW, TF-IDF, LSA, Word2Vec+TF-IDF dan perbandingannya | Skenario 2 | `data/results/representasi_*`, `models/vectorizers/` |
+| 03 | `03_skenario_variasi.ipynb` | Variasi jumlah cluster (K-Means, AHC) dan jumlah topik (NMF, LDA) | Skenario 3 dan 4 | `data/results/variasi_cluster_*`, `variasi_topik_*` |
+| 04 | `04_pemodelan.ipynb` | Tuning parameter dan perbandingan algoritma | Skenario 5 dan 6 | `models/*.joblib`, `label_model.csv`, `perbandingan_algoritma.csv`, `konfigurasi_terbaik.json` |
+| 05 | `05_evaluasi_analisis.ipynb` | Penentuan model terbaik, profil dan penamaan cluster, kontingensi sentimen, visualisasi, perbandingan antar-model | – | `data/results/evaluasi_*`, `data/results/figures/` |
 
 Jumlah data dari awal sampai akhir: **26.261** ulasan mentah → **16.761** di file final (≥2 token, tanpa duplikat) → **15.149** ulasan yang dipakai pemodelan (≥3 token, minimal satu kata dikenal kosakata).
 
@@ -125,7 +125,7 @@ Jumlah data dari awal sampai akhir: **26.261** ulasan mentah → **16.761** di f
 ```
 final-project-text-mining/
 ├── data/
-│   ├── raw/                 dataset asli (jangan diubah)
+│   ├── raw/                 dataset asli (tidak diubah)
 │   ├── processed/           hasil preprocessing
 │   ├── features/            matriks fitur (tidak di-commit, dibangun ulang oleh notebook 02)
 │   └── results/             tabel hasil tiap notebook + figures/
@@ -134,7 +134,7 @@ final-project-text-mining/
 │   ├── preprocessing.py     modul preprocessing bersama (ditulis oleh notebook 01)
 │   ├── stem_cache.json      cache stemming Sastrawi
 │   └── features.py          pembangun representasi teks
-├── models/                  model akhir (K-Means, AHC, NMF, LDA) + vectorizers/
+├── models/                  model akhir (K-Means, centroid AHC, NMF, LDA) + vectorizers/
 ├── app/                     prototipe Streamlit (lihat bagian Prototipe Streamlit)
 ├── .streamlit/config.toml   tema aplikasi
 ├── requirements.txt         dependensi notebook
@@ -145,7 +145,17 @@ final-project-text-mining/
 
 ## Preprocessing
 
-### Variasi preprocessing
+### Tahapan
+
+| Tahap | Yang dilakukan |
+|---|---|
+| Cleaning & case folding | Normalisasi Unicode NFKC, huruf kecil, hapus URL, mention, emoji, angka, tanda baca, dan token satu huruf; huruf berulang disederhanakan (`bagusssss` → `bagus`) |
+| Normalisasi kata tidak baku | Kamus `SLANG` yang disusun dari kosakata dataset (`gak` → `tidak`, `tf` → `transfer`, `verivikasi` → `verifikasi`, `good`/`nice` → `bagus`) |
+| Stopword | Stopword bahasa Indonesia (termasuk partikel informal seperti `sih`, `dong`, `nih`) dan bahasa Inggris sederhana; kata negasi dipertahankan |
+| Stemming | Sastrawi dengan cache per kata unik, dikoreksi dengan `STEM_OVERRIDES` |
+| Stopword domain | `bca`, `mobile`, `mbanking`, `banking`, `aplikasi`, `apk`, `app`, `klikbca`, `min`, `kak`, `halo`, `hallo`, `admin` |
+
+### Variasi preprocessing (Skenario 1)
 
 | Variasi | Tahapan |
 |---|---|
@@ -158,7 +168,7 @@ final-project-text-mining/
 | V6 | V5 + emoji sebagai token polaritas |
 | V7 | V5 + gabung negasi (`tidak_bisa`) |
 
-**V5** dipakai sebagai default dan **V7** sebagai pembanding.
+Setiap variasi diuji dengan TF-IDF → LSA 100 dimensi → K-Means (K=5 dan K=8, masing-masing lima seed), lalu dibandingkan dengan silhouette. **V5 dipakai untuk seluruh pemodelan.** Kualitas pengelompokan V5 sebanding dengan V6 dan V7, tetapi kosakatanya lebih kecil (1.919 fitur, berbanding 2.127 pada V7). V6 dan V7 hanya dipakai sebagai pembanding pada Skenario 1. Hasilnya ada di `data/results/variasi_preprocessing_silhouette.csv`.
 
 ### Data hasil preprocessing
 
@@ -180,12 +190,12 @@ Kolom penting: `doc_id`, `at` (tanggal), `score` (rating), `sentiment` (diturunk
 | Final setelah buang duplikat, ≥3 token | 15.184 |
 | Dipakai pemodelan (≥3 token, ada kata yang dikenal kosakata) | 15.149 |
 
-File final sudah bebas duplikat, jadi tidak perlu difilter lagi. Jumlah ini memenuhi syarat minimal 5.000 dokumen.
+Jumlah ini memenuhi syarat minimal 5.000 dokumen.
 
 ### Keputusan preprocessing
-- Batas minimal 2 token. Kolom `n_tokens` tersedia, jadi filter `>= 3` cukup dilakukan di pandas tanpa menjalankan ulang preprocessing.
+- Batas minimal 2 token di file final, dan minimal 3 token pada pemodelan, karena ulasan yang sangat pendek umumnya berupa pujian generik yang miskin informasi topik. Kolom `n_tokens` tersedia, jadi filter `>= 3` cukup dilakukan di pandas.
 - Duplikat (berdasarkan `text_clean`) dibuang di `bca_prepro_final.csv` dan kemunculan pertama dipertahankan. Data mentah diurutkan dari ulasan terbaru, jadi yang dipertahankan adalah ulasan terbaru. `bca_prepro_all_variants.csv` tetap berisi data lengkap.
-- Kata negasi (`tidak`, `belum`, `bukan`, `jangan`, `kurang`, `tanpa`) sengaja dipertahankan.
+- Kata negasi (`tidak`, `belum`, `bukan`, `jangan`, `kurang`, `tanpa`) sengaja dipertahankan karena membawa makna keluhan (`tidak bisa login`).
 - "terima kasih" digabung menjadi satu token `terimakasih`.
 - "no" dinormalisasi menjadi `nomor` (no hp, no rek), kecuali pada frasa Inggris bermakna negasi (no good, no problem) yang menjadi `tidak`.
 - Label `sentiment` diturunkan dari rating: 1–2 negatif, 3 netral, 4–5 positif.
@@ -193,8 +203,7 @@ File final sudah bebas duplikat, jadi tidak perlu difilter lagi. Jumlah ini meme
 ### Kualitas stemming
 Sastrawi kadang mengubah makna kata (mis. `jaringan → jaring`, `perbaiki → baik`, `berikan → ikan`, `belom → bom`). Hal ini sudah diaudit dan dikoreksi lewat `STEM_OVERRIDES`, kamus `SLANG`, dan stopword tambahan. Kata yang dikoreksi lewat override tidak masuk ke `audit_stemming.csv`.
 
-**Jika menemukan kata lain yang rusak:** kabari Inessa, atau tambahkan langsung di sel `%%writefile ../src/preprocessing.py` pada notebook 01 (kamus `SLANG` atau `STEM_OVERRIDES`), lalu jalankan ulang notebook.
-**Jangan mengedit `src/preprocessing.py` langsung**, karena file itu ditulis ulang oleh notebook 01 setiap kali dijalankan.
+`src/preprocessing.py` dihasilkan oleh sel `%%writefile ../src/preprocessing.py` di notebook 01, sehingga isi kamus (`SLANG`, `STEM_OVERRIDES`, stopword) dikelola di notebook tersebut.
 
 ### Memakai preprocessing di kode lain
 
@@ -206,9 +215,7 @@ load_stem_cache()                          # muat cache stemming sekali di awal 
 preprocess("Gak bisa login, verivikasi muka gagal terus", VARIANTS["V5"])
 ```
 
-Gunakan variasi yang sama dengan data latih agar hasilnya konsisten. Kata yang belum ada di cache di-stem oleh Sastrawi (cepat per kata) dan disimpan di memori selama program berjalan.
-
-**Untuk Streamlit:** panggil `load_stem_cache()` di dalam fungsi ber-decorator `@st.cache_resource` supaya tidak diulang pada setiap interaksi.
+Gunakan variasi yang sama dengan data latih agar hasilnya konsisten. Kata yang belum ada di cache di-stem oleh Sastrawi (cepat per kata) dan disimpan di memori selama program berjalan. Di Streamlit, `load_stem_cache()` dipanggil di dalam fungsi ber-decorator `@st.cache_resource` supaya tidak diulang pada setiap interaksi.
 
 ---
 
@@ -223,50 +230,68 @@ X, vec = build_features(df["text_clean"], "W2V_TFIDF")
 # tersedia: BoW, TFIDF, TFIDF_maxdf, TFIDF_bigram, LSA, LSA_maxdf, W2V_TFIDF
 ```
 
-| Representasi | Sumber | Catatan |
-|---|---|---|
-| `BoW` | tambahan | frekuensi **mentah** (masukan LDA); L2 hanya dipakai di Lampiran A untuk perbandingan K-Means |
-| `TFIDF` | materi | `sublinear_tf=True` (dipakai NMF); `TFIDF_bigram` dan `TFIDF_maxdf` adalah variasinya |
-| `LSA` | materi | TF-IDF + SVD 100 dimensi (variasi 50/200 di notebook 02); `LSA_maxdf` adalah variasinya |
-| `W2V_TFIDF` | tambahan (di luar materi) | Word2Vec dilatih di korpus ini, rata-rata berbobot TF-IDF; butuh `gensim` |
+Semua representasi memakai `min_df=5` (kata yang muncul di kurang dari 5 ulasan dibuang).
 
-**Isi notebook 02:** pembangunan representasi; dimensi, jumlah fitur, dan sifat sparse/dense; perbandingan karakteristik dan waktu; kelebihan dan keterbatasan; penyimpanan hasil; kesimpulan; serta **Lampiran A** (uji K-Means K=8: silhouette, Clustering Index, NPMI, stabilitas, ARI/purity terhadap sentimen, kata teratas).
+| Representasi | Pembentukan | Dipakai oleh |
+|---|---|---|
+| `BoW` | frekuensi kata **mentah**, unigram | LDA (normalisasi L2 hanya dipakai di Lampiran A untuk perbandingan K-Means) |
+| `TFIDF` | TF-IDF `sublinear_tf=True`, unigram; `TFIDF_bigram` dan `TFIDF_maxdf` adalah variasinya | NMF, dan sebagai korpus acuan evaluasi |
+| `LSA` | TF-IDF → Truncated SVD 100 dimensi → normalisasi L2 (variasi 50/200 dimensi di notebook 02); `LSA_maxdf` adalah variasinya | pembanding di Skenario 2 |
+| `W2V_TFIDF` | Word2Vec skip-gram dilatih di korpus ini (100 dimensi, jendela 5, `min_count=5`, 20 epoch), rata-rata berbobot TF-IDF → normalisasi L2; butuh `gensim` | K-Means dan AHC |
+
+NMF dan LDA mensyaratkan matriks non-negatif, sehingga memakai TF-IDF dan BoW. K-Means dan AHC berbasis jarak, sehingga representasinya dipilih lewat perbandingan di Skenario 2.
+
+**Isi notebook 02:** pembangunan representasi; dimensi, jumlah fitur, dan sifat sparse/dense; perbandingan karakteristik dan waktu; kelebihan dan keterbatasan; penyimpanan hasil; kesimpulan; serta **Lampiran A** (uji K-Means K=8: silhouette, Clustering Index, NPMI, stabilitas antar-seed, ARI/purity terhadap sentimen, kata teratas).
 
 **Keluaran:**
 - Tabel dan gambar di `data/results/representasi_*`.
 - Vectorizer terlatih di `models/vectorizers/`. Muat dengan `joblib.load` setelah `src/` masuk `sys.path`, lalu pakai `vec.transform([...])` untuk data baru atau Streamlit.
 - Matriks fitur di `data/features/` (**tidak di-commit**; dibangun ulang dalam beberapa detik dengan menjalankan notebook).
 
-Ringkasan Lampiran A: **W2V_TFIDF** terbaik karena clusternya paling seimbang. BoW+L2, TF-IDF, dan LSA tidak ada yang jelas unggul satu sama lain, dan `max_df` tidak memperbaiki cluster pada K-Means K=8.
+Ringkasan Lampiran A: **W2V_TFIDF** terbaik untuk clustering berbasis jarak (silhouette 0,132, CI 0,554, stabilitas 0,872, cluster terbesar hanya 16,0%). BoW+L2, TF-IDF, dan LSA tidak ada yang jelas unggul satu sama lain, dan `max_df` maupun bigram tidak memperbaiki cluster pada K-Means K=8.
 
 ---
 
 ## Skenario variasi, pemodelan & evaluasi
 
-### Variasi jumlah cluster dan topik (notebook 03)
-Model diuji pada K ∈ {4, 6, 8, 10, 12, 15} dengan hiperparameter default bawaan library, supaya perubahan hasil hanya berasal dari jumlah cluster/topik. Peringkat memakai tiga metrik: NPMI, diversitas, dan stabilitas subsampel (5 subsampel 80%).
+### Metode evaluasi (Skenario 3–6)
+Data tidak berlabel topik, sehingga evaluasi memakai ukuran internal. Setiap cluster diperlakukan sebagai topik yang diwakili 10 kata teratasnya, dan pada NMF/LDA setiap ulasan ditempatkan pada topik dominannya (ulasan dengan bobot nol di semua topik dicatat sebagai tidak terkelompok).
+
+- **Kata teratas:** kata dengan selisih terbesar antara rata-rata TF-IDF di dalam cluster dan rata-rata TF-IDF seluruh korpus. Korpus acuannya sama untuk semua model (TF-IDF `min_df=5`, sublinear).
+- **Metrik peringkat:**
+  - **NPMI**: koherensi 10 kata teratas dari ko-kemunculan tingkat dokumen. Pasangan kata yang tidak pernah muncul bersama diberi nilai −1.
+  - **Diversitas**: proporsi kata unik pada seluruh daftar kata teratas.
+  - **Stabilitas subsampel**: model dilatih ulang pada 5 subsampel acak 80% data dengan seed model tetap, lalu ARI dihitung pada dokumen irisan untuk 10 pasangan subsampel dan dirata-ratakan.
+- **Peringkat gabungan:** rata-rata peringkat ketiga metrik (bobot sama, lebih kecil lebih baik). Jika seri, dipilih NPMI tertinggi.
+- **Ukuran tambahan (tidak dipakai untuk peringkat):** silhouette cosine (K-Means dan AHC), perplexity pada 20% data uji (LDA), persentase cluster terbesar, dan waktu pelatihan.
+- **Diagnostik sentimen:** tabel kontingensi cluster × sentimen, ARI, NMI, dan purity terhadap label sentimen dari rating, dengan baseline purity 0,642 (proporsi kelas terbesar).
+
+Seluruh model memakai seed 42.
+
+### Variasi jumlah cluster dan topik (notebook 03, Skenario 3 dan 4)
+Model diuji pada K ∈ {4, 6, 8, 10, 12, 15} dengan hiperparameter default bawaan library, supaya perubahan hasil hanya berasal dari jumlah cluster/topik. Pada AHC, dendrogram (SciPy, Ward) dibentuk satu kali untuk seluruh data dan tiap subsampel, lalu dipotong pada setiap K.
 
 | Model | K terbaik | Catatan |
 |---|---|---|
 | K-Means | 6 | seri dengan K=8, diputus oleh NPMI |
 | AHC | 4 | menjadi 6 bila `diversitas` dikeluarkan |
-| NMF | 6 | |
+| NMF | 6 | NPMI dan stabilitas tertinggi |
 | LDA | 12 | seri dengan K=8, diputus oleh NPMI |
 
-### Tuning parameter dan perbandingan algoritma (notebook 04)
+### Tuning parameter dan perbandingan algoritma (notebook 04, Skenario 5 dan 6)
 Dengan jumlah cluster/topik dari notebook 03, setiap model dituning:
 
-| Model | Parameter yang diuji | Konfigurasi terbaik |
-|---|---|---|
-| K-Means (`W2V_TFIDF`) | `init` × `n_init` | k-means++, `n_init=20` |
-| AHC (`W2V_TFIDF`) | linkage × metrik jarak | ward, euclidean |
-| NMF (`TFIDF`) | `init` × `beta_loss` × `alpha_W` | nndsvda, frobenius, `alpha_W=0` |
-| LDA (`BoW`) | `doc_topic_prior` × `topic_word_prior` | 0,5 dan 0,1 |
+| Model | Parameter yang diuji | Konfigurasi terbaik | Temuan utama |
+|---|---|---|---|
+| K-Means (`W2V_TFIDF`) | `init` × `n_init` | k-means++, `n_init=20` | `n_init=20` menaikkan stabilitas dari ±0,68 menjadi 0,965 |
+| AHC (`W2V_TFIDF`) | linkage × metrik jarak | ward, euclidean | average dan single degenerate (±99,9% ulasan dalam satu cluster) |
+| NMF (`TFIDF`) | `init` × `beta_loss` × `alpha_W` | nndsvda, frobenius, `alpha_W=0` | Frobenius jauh lebih stabil; regularisasi membuat ulasan tidak terkelompok |
+| LDA (`BoW`) | `doc_topic_prior` × `topic_word_prior` | α=0,5, η=0,1 | α besar lebih stabil dan beragam; NPMI hampir tidak berubah |
 
 Keempat model akhir lalu dibandingkan (lihat [Ringkasan hasil](#ringkasan-hasil)). Model tersimpan di `models/`.
 
 ### Evaluasi dan analisis (notebook 05)
-Notebook 05 menentukan model terbaik dari peringkat notebook 04, memberi nama cluster, menampilkan ulasan representatif, membuat tabel kontingensi cluster × sentimen (ARI, NMI, purity), visualisasi (word cloud, proyeksi 2D), dan membandingkan kesepakatan tema antar-model.
+Notebook 05 menentukan model terbaik dari peringkat notebook 04, memberi nama cluster, menampilkan ulasan representatif, membuat tabel kontingensi cluster × sentimen (ARI, NMI, purity), visualisasi (word cloud, proyeksi t-SNE), dan membandingkan kesepakatan tema antar-model (NMI/ARI antar-model dan tabel tema lintas model).
 
 ---
 
@@ -323,8 +348,8 @@ Proyeksi 2D untuk scatter plot sudah tersedia di `app/assets/data/`. Bila notebo
 | **Clustering Analysis** | K-Means & AHC: profil cluster, sentimen per cluster, **word cloud**, ulasan representatif, **skenario variasi jumlah cluster** (NPMI, diversitas, stabilitas, silhouette, sebaran ARI), dendrogram | Word cloud, visualisasi cluster |
 | **Topic Modeling Analysis** | NMF & LDA: distribusi topik, bobot kata model, tren topik bulanan, campuran topik per ulasan, tema lintas model, **skenario variasi jumlah topik** | Ringkasan evaluasi |
 | **Evaluasi & Skenario** | Alur pipeline (26.261 → 15.149 ulasan), perbandingan algoritma, **matriks cluster × sentimen** (padanan confusion matrix untuk model tanpa label), kesepakatan antar-model, stabilitas, representasi teks, preprocessing, tuning | Ringkasan evaluasi, "confusion matrix" |
-| **Eksplorasi Ulasan** | Cari dan saring ulasan asli per kata, cluster, rating, periode; volume bulanan; unduh CSV | Bahan tanya-jawab saat presentasi |
-| **Export Laporan** | Unduh tabel hasil (CSV), laporan ringkas HTML (cetak → PDF), hasil prediksi terakhir | |
+| **Eksplorasi Ulasan** | Cari dan saring ulasan asli per kata, cluster, rating, periode; volume bulanan; unduh CSV | Bukti isi tiap cluster/topik |
+| **Export Laporan** | Unduh tabel hasil (CSV), laporan ringkas HTML (cetak → PDF), hasil prediksi terakhir | Lampiran hasil |
 
 ### Struktur folder `app/`
 
@@ -357,19 +382,24 @@ app/
 ### Catatan teknis
 - Prediksi memakai preprocessing **V5** dari `src/preprocessing.py` dan vectorizer/model di `models/`, sama dengan notebook. Ulasan dengan kurang dari 3 token tetap diprediksi tetapi ditandai "kurang andal". Ulasan tanpa kata yang dikenal kosakata tidak dikelompokkan.
 - Prediksi satu ulasan diberi status **"Tidak cocok"** (tanpa label) bila kecocokannya lebih lemah daripada 95% ulasan penelitian: jarak ke pusat cluster K-Means terdekat di atas persentil 95, kurang dari separuh kata dikenal, atau skor bawaan model di bawah persentil 1. Ambang dihitung otomatis dari data penelitian (`core/predictor.py`). Unggahan dataset tidak memakai penyaring ini agar hasilnya tetap sama dengan notebook.
+- **Konsistensi dengan notebook:** saat dataset mentah 26.261 ulasan diunggah, aplikasi menghasilkan 15.149 ulasan yang sama dengan data pemodelan. Label K-Means dan LDA 100% sama dengan `label_model.csv`, NMF 99,99%, dan AHC 79,88% (AHC diprediksi lewat centroid terdekat; untuk dataset penelitian dipakai label AHC tersimpan).
 - **Jumlah K selain K final** (dari notebook 03) hanya untuk tampilan karena model variasinya tidak disimpan. Prediksi selalu memakai model final.
 - Skor yang ditampilkan adalah keluaran asli model: jarak ke centroid (K-Means), kemiripan kosinus ke centroid (AHC), proporsi bobot topik (NMF), dan θ (LDA).
 - Proyeksi 2D dihitung di ruang W2V_TFIDF (ruang K-Means/AHC). Proyeksi ini berbeda dari t-SNE di notebook 05 (ruang TF-IDF) dan hanya berfungsi sebagai ilustrasi.
+- Angka ditampilkan dengan pembulatan baku, sehingga nilai yang tepat berakhir di angka 5 dibulatkan ke atas (mis. NPMI AHC 0,1885 tampil sebagai 0,189).
 - Warna tema konsisten lintas model (mis. "Verifikasi wajah" selalu ungu di K-Means, NMF, dan LDA).
 - Logo dan ikon BCA dipakai untuk keperluan akademik. Aplikasi ini tidak berafiliasi dengan BCA.
 
 ---
 
 ## Keterbatasan
-- Kamus slang, override stemming, dan stopword disusun manual dari kosakata dataset ini, sehingga kata berfrekuensi sangat rendah mungkin belum tercakup.
-- Bahasa daerah dan typo unik tidak semuanya dinormalisasi.
+- Evaluasi bersifat internal karena data tidak memiliki label topik. NPMI dihitung dari korpus yang sama dengan data latih.
+- Kamus slang, override stemming, dan stopword disusun manual dari kosakata dataset ini, sehingga kata berfrekuensi sangat rendah, bahasa daerah, dan typo unik tidak semuanya dinormalisasi. Sebagian besar kata tersebut tersaring oleh `min_df=5`.
 - Sentimen dari rating tidak selalu sama dengan isi teks (mis. bintang 5 tetapi isinya keluhan).
+- Penyaringan ulasan pendek dan duplikat menaikkan proporsi ulasan negatif dari 42,0% (data mentah) menjadi 64,2% (data pemodelan), sehingga hasil lebih menggambarkan ulasan yang lebih panjang dan cenderung berisi keluhan.
 - Kata `tidak` muncul di ±46% dokumen dan `bisa` di ±29%, sehingga representasi berbasis kata cenderung memisahkan keluhan dari pujian, bukan topik. Hal ini terlihat pada cluster C1 K-Means yang menampung keluhan generik (NPMI paling rendah, 0,05).
 - Jumlah cluster/topik berbeda per model (4, 6, 6, 12), sehingga diversitas dan ukuran cluster terbesar tidak sepenuhnya sebanding. Ketiga metrik peringkat diberi bobot sama.
 - Selisih NPMI antara K-Means, AHC, dan NMF kurang dari 0,02, sehingga tidak dibaca sebagai perbedaan nyata.
+- Model akhir dilatih dengan satu seed (42). Stabilitas hanya mengukur perubahan subsampel, bukan perubahan seed.
+- Word2Vec dilatih pada korpus yang relatif kecil (bukan embedding pralatih).
 - AHC membutuhkan memori O(n²) dan tidak bisa memprediksi data baru secara langsung, sehingga prototipe memakai centroid.
