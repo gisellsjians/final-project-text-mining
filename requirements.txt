@@ -1,13 +1,12 @@
+# Dependensi notebook (notebooks/01–05) dan modul src/. Python 3.12 disarankan.
+# Untuk aplikasi Streamlit, pakai app/requirements.txt.
 pandas
 numpy
 matplotlib
-scikit-learn
-Sastrawi
-ipykernel
-# Ditambah oleh anggota lain sesuai kebutuhan, mis.:
-# streamlit
-# gensim
-# bertopic
-# sentence-transformers
-
-gensim
+scipy
+scikit-learn==1.9.*      # samakan dengan versi saat model di models/ dilatih (sama dengan app/requirements.txt)
+joblib
+Sastrawi                 # stemming (notebook 01, src/preprocessing.py)
+gensim                   # Word2Vec untuk representasi W2V_TFIDF (src/features.py)
+wordcloud                # visualisasi di notebook 05
+ipykernel                # menjalankan notebook di VS Code / Jupyter
