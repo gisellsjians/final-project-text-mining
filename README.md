@@ -12,6 +12,7 @@ Lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` adalah hasil preprocessing oleh kelompok kami.
 
 **🔗 Aplikasi web:** https://bca-mobile-analytics.streamlit.app/
+
 **📁 Repositori:** https://github.com/gisellsjians/final-project-text-mining
 
 **Python:** dikembangkan dengan Python 3.12 (Python 3.14 belum disarankan karena sebagian library belum kompatibel).
