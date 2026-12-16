@@ -25,10 +25,9 @@ Buka http://localhost:8501. Jalankan dari **root repo** supaya `.streamlit/confi
 |---|---|---|
 | **Dashboard Overview** | Input teks / unggah CSV-XLSX / dataset sampel → prediksi klaster atau topik; Control States (jenis analisis, metode, jumlah K, filter periode & rating); KPI; scatter PCA/UMAP; distribusi; kata kunci; tabel evaluasi; insight otomatis | Input teks/file → hasil clustering; visualisasi cluster |
 | **Clustering Analysis** | K-Means & AHC: profil klaster, sentimen per klaster, **word cloud**, ulasan representatif, **skenario variasi jumlah cluster** (NPMI, diversitas, stabilitas, silhouette, sebaran ARI), dendrogram | Word cloud, visualisasi cluster |
-| **Topic Modeling Analysis** | NMF & LDA: distribusi topik, bobot kata model, tren topik bulanan, campuran topik per ulasan, tema lintas model, **skenario variasi jumlah topik** (+ BERTopic sebagai pembanding) | Ringkasan evaluasi |
+| **Topic Modeling Analysis** | NMF & LDA: distribusi topik, bobot kata model, tren topik bulanan, campuran topik per ulasan, tema lintas model, **skenario variasi jumlah topik** | Ringkasan evaluasi |
 | **Evaluasi & Skenario** | Alur pipeline (26.261 → 15.149 ulasan), perbandingan algoritma, **matriks klaster × sentimen** (padanan confusion matrix untuk model tanpa label), kesepakatan antar-model, stabilitas, representasi teks, praproses, tuning | Ringkasan evaluasi, "confusion matrix" |
 | **Eksplorasi Ulasan** | Cari & saring ulasan asli per kata, klaster, rating, periode; volume bulanan; unduh CSV | Bahan tanya-jawab saat presentasi |
-| **Pengaturan** | Jumlah titik scatter, proyeksi bawaan, status model & pustaka, bersihkan cache | Cek kesiapan sebelum demo |
 | **Export Laporan** | Unduh tabel hasil (CSV), laporan ringkas HTML (cetak → PDF), hasil prediksi terakhir | |
 
 ## Struktur folder
@@ -48,7 +47,7 @@ app/
 │   └── icons.py            # ikon bergaya Lucide (SVG)
 ├── views/                  # satu file per halaman
 │   ├── overview.py  clustering.py  topic_modeling.py  evaluation.py
-│   ├── explorer.py  settings.py  export.py
+│   ├── explorer.py  export.py
 │   └── common.py           # blok yang dipakai beberapa halaman (scatter, word cloud, dll.)
 ├── assets/
 │   ├── style.css           # seluruh gaya kustom
@@ -61,6 +60,10 @@ app/
 ## Catatan teknis
 - Prediksi memakai preprocessing **V5** dari `src/preprocessing.py` dan vectorizer/model di `models/` (sama dengan notebook).
   Ulasan dengan < 3 token tetap diprediksi tetapi ditandai "kurang andal"; ulasan tanpa kata yang dikenal kosakata tidak dikelompokkan.
+- Prediksi satu ulasan diberi status **"Tidak cocok"** (tanpa label) bila kecocokannya lebih lemah daripada 95% ulasan
+  penelitian: jarak ke pusat klaster K-Means terdekat > persentil 95, kurang dari separuh kata dikenal, atau skor bawaan
+  model di bawah persentil 1. Ambang dihitung otomatis dari data penelitian (`core/predictor.py`). Unggahan dataset
+  tidak memakai penyaring ini agar hasilnya tetap sama dengan notebook.
 - **Jumlah K selain K final** (dari notebook 03) hanya untuk tampilan karena model variasi tidak disimpan; prediksi selalu memakai model final.
 - Skor yang ditampilkan adalah keluaran asli model: jarak ke centroid (K-Means), kemiripan kosinus ke centroid (AHC), proporsi bobot topik (NMF), θ (LDA).
 - Proyeksi 2D dihitung di ruang W2V_TFIDF (ruang K-Means/AHC); berbeda dari t-SNE di notebook 05 (TF-IDF acuan) dan hanya ilustrasi.
