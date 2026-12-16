@@ -11,6 +11,9 @@ dashboard **Streamlit**.
 Lisensi: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Data di `data/raw/` adalah data asli tanpa perubahan; data di `data/processed/` adalah hasil preprocessing oleh kelompok kami.
 
+**🔗 Aplikasi web:** https://bca-mobile-analytics.streamlit.app/
+**📁 Repositori:** https://github.com/gisellsjians/final-project-text-mining
+
 **Python:** dikembangkan dengan Python 3.12 (Python 3.14 belum disarankan karena sebagian library belum kompatibel).
 
 ---
@@ -269,6 +272,33 @@ Notebook 05 menentukan model terbaik dari peringkat notebook 04, memberi nama cl
 ## Prototipe Streamlit
 
 Dashboard untuk menampilkan hasil clustering dan topic modeling serta memprediksi ulasan baru dengan model yang sudah dilatih di notebook 04. Aplikasi **tidak melatih ulang** model apa pun: semua angka dibaca dari `data/results/` dan model dari `models/`.
+
+### Panduan penggunaan
+
+Aplikasi dapat dibuka langsung di https://bca-mobile-analytics.streamlit.app/ tanpa instalasi.
+Bila aplikasi sedang "tertidur" (tidak diakses beberapa lama), klik tombol untuk membangunkannya dan tunggu ±1 menit.
+
+**1. Masukkan data (halaman Dashboard Overview)**
+Halaman analisis masih kosong sampai data dimasukkan. Pilih salah satu sumber data:
+- **Unggah CSV/XLSX** (maksimal 50.000 baris). Pilih kolom teks ulasan. Kolom rating dan tanggal bersifat opsional; bila kolom rating dipilih, label sentimen dibuat otomatis (1–2 negatif, 3 netral, 4–5 positif).
+- **Sampel acak data mentah** (500–26.261 baris, seed bisa diatur).
+- **Dataset penelitian** (15.149 ulasan yang dipakai di laporan).
+
+Data akan diproses otomatis: preprocessing V5 → hapus duplikat → buang ulasan < 3 token atau tanpa kata yang dikenal model → diberi label oleh keempat model sekaligus.
+
+**2. Atur tampilan (panel Control States)**
+Pilih jenis analisis (clustering atau topic modeling), metode (K-Means, AHC, NMF, LDA), serta filter periode dan rating. Model bisa diganti tanpa memproses ulang data.
+
+**3. Uji satu ulasan baru (tab Ulasan Teks)**
+Ketik sebuah ulasan. Aplikasi menampilkan cluster atau topiknya beserta skor model. Ulasan yang terlalu jauh dari pola data penelitian diberi status "Tidak cocok" (lihat Catatan teknis).
+
+**4. Halaman lain**
+- **Clustering Analysis / Topic Modeling Analysis:** profil, kata kunci, word cloud, dan ulasan representatif tiap cluster/topik.
+- **Evaluasi & Skenario:** hasil skenario pengujian, perbandingan algoritma, dan matriks cluster × sentimen.
+- **Eksplorasi Ulasan:** cari ulasan asli berdasarkan kata, cluster, rating, atau periode.
+- **Export Laporan:** unduh tabel hasil (CSV), laporan ringkas (HTML), dan hasil prediksi terakhir.
+
+**Contoh cepat:** pilih *Dataset penelitian* → buka tab *Ulasan Teks* → ketik "Verifikasi wajah gagal terus, tidak bisa login" → hasilnya masuk cluster *Verifikasi wajah/KTP*.
 
 ### Cara menjalankan
 
