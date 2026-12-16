@@ -28,6 +28,7 @@ def get() -> dict | None:
 
 def clear():
     st.session_state.pop(SESSION_KEY, None)
+    st.session_state.pop("result", None)
     _reset_filters(None)
 
 
@@ -39,6 +40,7 @@ def load_research():
         "funnel": {"diunggah": D.raw_count(), "dianalisis": len(df)}, "has_rating": True, "has_date": True,
     }
     st.session_state["_ds_fresh"] = True
+    st.session_state["_pending_src"] = "Ulasan Teks"
     _reset_filters(df)
 
 
@@ -102,6 +104,7 @@ def build(texts: list[str], name: str, ratings=None, dates=None, n_uploaded: int
           "has_date": "at" in df and df["at"].notna().any(), "notebook_filter": notebook_filter}
     st.session_state[SESSION_KEY] = ds
     st.session_state["_ds_fresh"] = True
+    st.session_state["_pending_src"] = "Ulasan Teks"
     _reset_filters(df)
     return ds
 

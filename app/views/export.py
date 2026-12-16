@@ -44,7 +44,7 @@ def render():
         ("Profil semua klaster/topik", "evaluasi_profil_cluster", "Ukuran, % sentimen, rating, NPMI, kata teratas."),
         ("Kata teratas", "kata_teratas", "10 kata teratas tiap klaster/topik."),
         ("Skenario variasi cluster", "variasi_cluster", "Metrik K-Means & AHC untuk K = 4 … 15."),
-        ("Skenario variasi topik", "variasi_topik", "Metrik NMF, LDA, BERTopic untuk K = 4 … 15."),
+        ("Skenario variasi topik", "variasi_topik", "Metrik NMF & LDA untuk K = 4 … 15."),
         ("Tema lintas model", "evaluasi_tema_lintas_model", "% data & % negatif per tema di tiap model."),
     ]
     c1, c2 = st.columns([1.4, 1], gap="medium")

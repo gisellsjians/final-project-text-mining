@@ -104,19 +104,34 @@ def _run_dataset(texts, name, ratings=None, dates=None, n_uploaded=None, noteboo
     st.rerun()
 
 
-def _src_icon_css() -> str:
+SRC_ICONS = {"Ulasan Teks": "message", "Unggah CSV/XLSX": "upload", "Dataset Sampel": "database"}
+
+
+def _src_icon_css(options: list[str]) -> str:
     from components.icons import mask_url
-    rules = "".join(f'.st-key-inp_src button:nth-of-type({i})::before{{-webkit-mask-image:{mask_url(ic)};mask-image:{mask_url(ic)}}}'
-                    for i, ic in enumerate(["message", "upload", "database"], start=1))
+    rules = "".join(f'.st-key-inp_src button:nth-of-type({i})::before{{-webkit-mask-image:{mask_url(SRC_ICONS[o])};'
+                    f'mask-image:{mask_url(SRC_ICONS[o])}}}' for i, o in enumerate(options, start=1))
     return f"<style>{rules}</style>"
 
 
+def source_options() -> list[str]:
+    """Tab 'Ulasan Teks' (uji satu ulasan) baru muncul setelah ada dataset aktif."""
+    return SOURCES if DS.get() else [s for s in SOURCES if s != "Ulasan Teks"]
+
+
 def render():
-    st.markdown(_src_icon_css(), unsafe_allow_html=True)
+    ss = st.session_state
+    options = source_options()
+    if "_pending_src" in ss:                         # dititipkan core.dataset saat dataset baru dimuat
+        ss["inp_src"] = ss.pop("_pending_src")
+    if ss.get("inp_src") not in options:
+        ss["inp_src"] = options[0]
+    st.markdown(_src_icon_css(options), unsafe_allow_html=True)
     with card("input"):
-        card_header("Input & Sumber Data", "Pilih sumber data dan lakukan analisis.", icon="database")
-        st.session_state.setdefault("inp_src", SOURCES[0])
-        src = st.segmented_control("Sumber data", SOURCES, key="inp_src", required=True,
+        sub = ("Uji satu ulasan baru atau ganti sumber data." if DS.get()
+               else "Mulai dengan mengunggah file ulasan atau memilih dataset sampel.")
+        card_header("Input & Sumber Data", sub, icon="database")
+        src = st.segmented_control("Sumber data", options, key="inp_src", required=True,
                                    label_visibility="collapsed")
         model = _active_model()
         ss = st.session_state

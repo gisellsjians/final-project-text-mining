@@ -17,13 +17,13 @@ def _pop_in_once():
     """Animasi muncul hanya pada run pertama setelah dataset dianalisis (bukan setiap klik)."""
     if st.session_state.pop("_ds_fresh", False):
         html('<style>'
-             '.st-key-card_dataset, .section-title, .kpi, .insight-panel, '
+             '.st-key-card_control, .st-key-card_dataset, .section-title, .kpi, .insight-panel, '
              '[class*="st-key-card_scatter"], [class*="st-key-card_kw"], [class*="st-key-card_dist"], '
              '[class*="st-key-card_eval"] { animation: popIn .55s cubic-bezier(.2,.7,.2,1) both; }'
              '.kpi:nth-child(2) { animation-delay: .06s; } .kpi:nth-child(3) { animation-delay: .12s; } '
              '.kpi:nth-child(4) { animation-delay: .18s; }'
              '[class*="st-key-card_dist"], [class*="st-key-card_eval"] { animation-delay: .12s; }'
-             '.insight-panel { animation-delay: .2s; }'
+             '.insight-panel { animation-delay: .2s; } .st-key-card_control { animation-delay: .05s; }'
              '</style>')
 
 
@@ -32,11 +32,16 @@ def render():
                   "Temukan pola, topik utama, dan insight dari ulasan pengguna BCA Mobile.",
                   crumb="Dashboard Overview")
 
-    c1, c2 = st.columns([2.5, 1], gap="medium")
-    with c1:
+    ds = DS.get()
+    _pop_in_once()
+    if ds:
+        c1, c2 = st.columns([2.5, 1], gap="medium")
+        with c1:
+            input_panel.render()
+        with c2:
+            control_panel.render()       # Control States hanya relevan setelah ada data
+    else:
         input_panel.render()
-    with c2:
-        control_panel.render()
 
     res = st.session_state.get("result")
     results.render(res)
@@ -44,7 +49,6 @@ def render():
     state = control_panel.get_state()
     model = state["model"]
     unit = C.MODEL_META[model]["unit"]
-    ds = DS.get()
     k = state["k"] if ds and ds["kind"] == "penelitian" else D.final_k(model)
 
     if not ds:
@@ -52,7 +56,6 @@ def render():
                               show_overview_button=False)
         return
 
-    _pop_in_once()
     results.dataset_card(ds, model)
 
     df = D.filter_reviews(ds["df"], state["dates"], state["ratings"])

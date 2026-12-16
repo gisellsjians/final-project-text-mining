@@ -31,7 +31,8 @@ def waiting_notice(key: str, what: str = "Hasil analisis", show_overview_button:
         with c1:
             html(f'<div class="cta"><span class="cta-ico">{svg("alert", 22)}</span><div>'
                  f'<b>Masukkan data terlebih dahulu</b><span>{what} akan muncul di sini setelah kamu mengunggah file '
-                 f'ulasan, mengambil sampel acak, atau memuat dataset penelitian di <i>Dashboard Overview</i>, lalu '
+                 f'ulasan, mengambil sampel acak, atau memuat dataset penelitian'
+                 f'{" di <i>Dashboard Overview</i>" if show_overview_button else " di kartu atas"}, lalu '
                  f'menekan <i>Analisis Sekarang</i>.</span></div></div>')
         with c2:
             st.button("Muat dataset penelitian", type="primary", width="stretch", key=f"btn_cta_research_{key}",

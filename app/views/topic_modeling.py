@@ -171,5 +171,3 @@ def render():
 
     common.wordcloud_card(model, k, "tm")
     variation_section("topik")
-    note("BERTopic hanya diuji pada skenario variasi jumlah topik sebagai pembanding; kelompok memutuskan tidak "
-         "memakainya sebagai model akhir.")

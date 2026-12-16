@@ -55,7 +55,7 @@ def profile_cards(summary, model, k):
 
 
 def variation_section(kind: str):
-    """kind = 'cluster' (K-Means, AHC) atau 'topik' (NMF, LDA, BERTopic)."""
+    """kind = 'cluster' (K-Means, AHC) atau 'topik' (NMF, LDA)."""
     if kind == "cluster":
         v, stab, best = D.read_result("variasi_cluster"), D.read_result("variasi_cluster_stabilitas_ARI"), D.read_result("variasi_cluster_terbaik")
         mcol = MODEL_COLORS
@@ -63,7 +63,7 @@ def variation_section(kind: str):
                    ("stabilitas_subsampel", "Stabilitas subsampel (ARI)", False), ("silhouette", "Silhouette", False)]
     else:
         v, stab, best = D.read_result("variasi_topik"), D.read_result("variasi_topik_stabilitas_ARI"), D.read_result("variasi_topik_terbaik")
-        mcol = {"NMF": C.COLORS["purple"], "LDA": C.COLORS["teal"], "BERTopic": C.COLORS["gray"]}
+        mcol = {"NMF": C.COLORS["purple"], "LDA": C.COLORS["teal"]}
         metrics = [("NPMI", "NPMI (koherensi)", False), ("diversitas", "Diversitas kata teratas", False),
                    ("stabilitas_subsampel", "Stabilitas subsampel (ARI)", False), ("perplexity_uji", "Perplexity uji (LDA)", True)]
     if v.empty:
@@ -93,8 +93,7 @@ def variation_section(kind: str):
                  "model. Diversitas cenderung turun otomatis saat K naik, jadi kolom <b>Tanpa diversitas</b> menguji "
                  "kepekaan pilihan K.")
         with st.expander("Tabel lengkap skenario variasi"):
-            st.dataframe(v.drop(columns=[c for c in ("outlier_awal_%",) if c in v and v[c].fillna(0).eq(0).all()]),
-                         hide_index=True, width="stretch")
+            st.dataframe(v, hide_index=True, width="stretch")
 
 
 def render():
