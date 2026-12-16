@@ -1,5 +1,0 @@
-n_neighbors,min_cluster_size,n_topik_alami,outlier_awal_%,n_topik,NPMI,diversitas,cluster_terbesar_%,stabilitas_subsampel,waktu_fit_s,rata_rata_peringkat
-30,60,45,28.1867,10,0.0994,0.84,32.1737,0.7352,11.5875,1.6667
-30,30,70,32.5566,10,0.1131,0.81,32.4642,0.6854,11.5389,2.0
-15,60,46,23.7309,10,0.1453,0.8,23.6451,0.6226,8.8613,2.3333
-15,30,72,26.0017,10,0.0706,0.8,31.7843,0.5901,18.6568,3.6667
