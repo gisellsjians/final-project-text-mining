@@ -4,9 +4,10 @@ import io
 import pandas as pd
 import streamlit as st
 
-from components.ui import card, card_header, note
+from components.ui import card, card_header, html, note
 from core import config as C
 from core import data as D
+from core import dataset as DS
 from core import predictor as P
 
 SOURCES = ["Ulasan Teks", "Unggah CSV/XLSX", "Dataset Sampel"]
@@ -17,7 +18,7 @@ EXAMPLES = [
     "Lampu indikator merah terus, tidak bisa transaksi sama sekali",
     "Kirim SMS OTP berkali-kali sampai pulsa habis tetap tidak bisa login",
 ]
-MAX_ROWS = 5000
+MAX_ROWS = 50000
 
 
 def _set_example(t: str):
@@ -26,11 +27,35 @@ def _set_example(t: str):
 
 def _guess_text_col(df: pd.DataFrame) -> int:
     """Hanya MENYARANKAN kolom teks (pengguna tetap memilih); tidak mengandalkan nama kolom tertentu."""
-    obj = [c for c in df.columns if df[c].dtype == object]
+    # pandas 3 memakai dtype "str", pandas lama "object": terima keduanya
+    obj = [c for c in df.columns if pd.api.types.is_object_dtype(df[c]) or pd.api.types.is_string_dtype(df[c])]
     if not obj:
         return 0
     lens = {c: df[c].astype(str).str.len().mean() for c in obj}
     return list(df.columns).index(max(lens, key=lens.get))
+
+
+NONE = "(tidak ada)"
+
+
+def _guess_rating_col(df: pd.DataFrame) -> str:
+    """Sarankan kolom angka 1–5 (tanpa mengandalkan nama kolom)."""
+    for c in df.columns:
+        v = pd.to_numeric(df[c], errors="coerce")
+        if v.notna().mean() > .95 and v.dropna().between(1, 5).all() and v.dropna().nunique() <= 5:
+            return c
+    return NONE
+
+
+def _guess_date_col(df: pd.DataFrame) -> str:
+    """Sarankan kolom yang sebagian besar nilainya bisa dibaca sebagai tanggal."""
+    for c in df.columns:
+        if pd.api.types.is_numeric_dtype(df[c]):
+            continue
+        sample = df[c].dropna().astype(str).head(200)
+        if len(sample) and pd.to_datetime(sample, errors="coerce").notna().mean() > .9:
+            return c
+    return NONE
 
 
 def _read_upload(f) -> pd.DataFrame:
@@ -50,19 +75,28 @@ def _active_model() -> str:
     return st.session_state.get("ctl_model", "K-Means")
 
 
-def _run(texts: list[str], source: str, extra: pd.DataFrame | None = None):
+def _run_single(text: str):
+    """Satu ulasan -> prediksi model terpilih (kartu Hasil Analisis Input)."""
     model = _active_model()
     err = P.model_status(model)
     if err:
         st.session_state["result"] = {"error": f"Model {model} tidak bisa dimuat: {err}"}
         return
-    with st.spinner(f"Menganalisis {len(texts):,} ulasan dengan {model}…".replace(",", ".")):
-        out, scores = P.predict(texts, model)
-        if extra is not None:
-            out = pd.concat([out[["ulasan"]], extra.reset_index(drop=True), out.drop(columns=["ulasan"])], axis=1)
-        pca = P.project_pca(out["teks_bersih"].tolist()) if len(texts) <= 50 else None
+    out, scores = P.predict([text], model)
     st.session_state["result"] = {"model": model, "k": D.final_k(model), "df": out, "scores": scores,
-                                  "pca": pca, "source": source, "mode": "single" if len(texts) == 1 else "batch"}
+                                  "pca": P.project_pca(out["teks_bersih"].tolist()), "source": "teks", "mode": "single"}
+
+
+def _run_dataset(texts, name, ratings=None, dates=None, n_uploaded=None, notebook_filter=True):
+    """Banyak ulasan -> dataset aktif dashboard (keempat model sekaligus)."""
+    bad = [m for m in C.MODEL_META if P.model_status(m)]
+    if bad:
+        st.error(f"Model berikut tidak bisa dimuat: {', '.join(bad)}. Cek menu Pengaturan.")
+        return
+    with st.spinner(f"Memproses {len(texts):,} ulasan (praproses + 4 model)…".replace(",", ".")):
+        DS.build(texts, name, ratings=ratings, dates=dates, n_uploaded=n_uploaded, notebook_filter=notebook_filter)
+    st.session_state.pop("result", None)
+    st.rerun()
 
 
 def _src_icon_css() -> str:
@@ -104,7 +138,7 @@ def render():
                 if not t:
                     st.warning("Tulis ulasan terlebih dahulu.")
                 else:
-                    _run([t], "teks")
+                    _run_single(t)
 
         elif src == "Unggah CSV/XLSX":
             f = st.file_uploader("Unggah file ulasan", type=["csv", "xlsx"], key="inp_file",
@@ -116,29 +150,57 @@ def render():
                     st.error(f"Gagal membaca file: {e}")
                     df = None
                 if df is not None and len(df):
-                    c1, c2 = st.columns([2, 1], vertical_alignment="bottom")
-                    col = c1.selectbox("Kolom berisi teks ulasan", list(df.columns), index=_guess_text_col(df),
-                                       key="inp_col")
-                    go = c2.button("Analisis Sekarang", type="primary", width="stretch", key="btn_analyze_file")
-                    st.caption(f"{len(df):,} baris · {len(df.columns)} kolom terbaca.".replace(",", "."))
+                    cols = list(df.columns)
+                    c1, c2, c3 = st.columns([1.4, 1, 1])
+                    col = c1.selectbox("Kolom teks ulasan", cols, index=_guess_text_col(df), key="inp_col")
+                    opts = [NONE] + [c for c in cols if c != col]
+                    g_r, g_d = _guess_rating_col(df), _guess_date_col(df)
+                    rcol = c2.selectbox("Kolom rating (opsional)", opts, index=opts.index(g_r) if g_r in opts else 0,
+                                        key="inp_rcol", help="Angka 1–5. Dipakai untuk sentimen (1–2 negatif, 3 netral, 4–5 positif).")
+                    dcol = c3.selectbox("Kolom tanggal (opsional)", opts, index=opts.index(g_d) if g_d in opts else 0,
+                                        key="inp_dcol", help="Dipakai untuk filter periode.")
+                    t1, t2 = st.columns([2.2, 1], vertical_alignment="center")
+                    ss.setdefault("inp_nb_filter", True)
+                    t1.toggle("Samakan dengan alur notebook (buang duplikat, < 3 token, tanpa kata dikenal)",
+                              key="inp_nb_filter",
+                              help="Aktif: hasilnya sama dengan data notebook (dataset BCA mentah 26.261 baris → "
+                                   "15.149 ulasan). Nonaktif: semua baris yang punya kata dikenal ikut dianalisis.")
+                    go = t2.button("Analisis Sekarang", type="primary", width="stretch", key="btn_analyze_file")
+                    st.caption(f"{len(df):,} baris · {len(df.columns)} kolom terbaca.".replace(",", ".")
+                               + (f" Hanya {MAX_ROWS:,} baris pertama yang dianalisis.".replace(",", ".") if len(df) > MAX_ROWS else ""))
                     with st.expander("Pratinjau data"):
                         st.dataframe(df.head(8), hide_index=True)
                     if go:
-                        sub = df.dropna(subset=[col]).head(MAX_ROWS)
-                        others = sub.drop(columns=[col]).iloc[:, :6].add_prefix("file_")
-                        _run(sub[col].astype(str).tolist(), f"file: {f.name}", extra=others if len(others.columns) else None)
+                        n_up = min(len(df), MAX_ROWS)
+                        sub = df.head(MAX_ROWS)
+                        sub = sub[sub[col].notna() & sub[col].astype(str).str.strip().ne("")]
+                        _run_dataset(sub[col].astype(str).tolist(), f.name,
+                                     ratings=sub[rcol] if rcol != NONE else None,
+                                     dates=sub[dcol] if dcol != NONE else None,
+                                     n_uploaded=n_up, notebook_filter=ss.get("inp_nb_filter", True))
 
         else:
-            c1, c2, c3 = st.columns([1.6, 1, 1.2], vertical_alignment="bottom")
-            n = c1.slider("Jumlah ulasan sampel", 10, 500, 100, step=10, key="inp_n")
-            seed = c2.number_input("Seed", 0, 9999, 42, key="inp_seed")
-            go = c3.button("Analisis Sekarang", type="primary", width="stretch", key="btn_analyze_sample")
-            st.caption("Sampel acak diambil dari teks asli (kolom content) dataset final, lalu diproses ulang "
-                       "dari awal seperti ulasan baru.")
-            if go:
-                d = D.reviews()
-                s = d.sample(n=min(n, len(d)), random_state=int(seed))
-                _run(s["content"].astype(str).tolist(), "dataset sampel",
-                     extra=s[["doc_id", "at", "score"]].rename(columns={"at": "tanggal", "score": "rating"}))
+            c1, c2 = st.columns(2, gap="medium")
+            with c1:
+                html('<div class="src-opt"><b>Dataset penelitian</b><span>15.149 ulasan dengan label hasil notebook. '
+                     'Semua skenario jumlah K tersedia.</span></div>')
+                if st.button("Muat dataset penelitian", type="primary", width="stretch", key="btn_load_research"):
+                    DS.load_research()
+                    ss.pop("result", None)
+                    st.rerun()
+            with c2:
+                html('<div class="src-opt"><b>Sampel acak data mentah</b><span>Diproses ulang dari awal seperti '
+                     'data baru (praproses → 4 model).</span></div>')
+                a1, a2 = st.columns([1.6, 1], vertical_alignment="bottom")
+                ss.setdefault("inp_n", 2000)
+                ss.setdefault("inp_seed", 42)
+                n = a1.select_slider("Jumlah baris mentah", [500, 1000, 2000, 5000, 10000, 26261], key="inp_n",
+                                     format_func=lambda v: "semua" if v == 26261 else f"{v:,}".replace(",", "."))
+                seed = a2.number_input("Seed", 0, 9999, key="inp_seed")
+                if st.button("Ambil & analisis sampel", width="stretch", key="btn_analyze_sample"):
+                    raw = pd.read_csv(C.DATA_RAW)
+                    s = raw.sample(n=min(n, len(raw)), random_state=int(seed)) if n < len(raw) else raw
+                    _run_dataset(s["content"].astype(str).tolist(), f"Sampel acak {len(s):,} baris mentah".replace(",", "."),
+                                 ratings=s["score"], dates=s["at"], n_uploaded=len(s))
         if k_note:
             note(k_note)

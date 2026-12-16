@@ -437,3 +437,23 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--blue) !importa
   .pipeline { grid-template-columns: 1fr 1fr; }
   .kw-foot { grid-template-columns: 1fr; }
 }
+/* ---------------------------------------------------------- keadaan kosong & dataset aktif */
+.empty-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45rem; text-align: center;
+  border: 1.5px dashed #D3E2F2; border-radius: 14px; background: repeating-linear-gradient(135deg, #FAFCFF 0 14px, #F5F9FE 14px 28px);
+  padding: 1.2rem; }
+.empty-ico { width: 46px; height: 46px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.empty-box b { font-size: .9rem; color: var(--text); }
+.empty-box span { font-size: .76rem; color: var(--muted); max-width: 300px; line-height: 1.45; }
+.ins-skel { display: flex; flex-direction: column; gap: .55rem; padding: .2rem .2rem .4rem; }
+.ins-skel i { display: block; height: 58px; border-radius: 14px; background: linear-gradient(90deg, #F2F6FB, #F8FBFE); }
+.ins-skel i:nth-child(2) { opacity: .75; } .ins-skel i:nth-child(3) { opacity: .5; }
+.st-key-card_empty_cta { background: linear-gradient(100deg, #EEF6FF, #fff 70%); border-color: #D6E7F8; }
+.cta { display: flex; align-items: center; gap: .85rem; }
+.cta-ico .ico, .cta-ico svg { color: #fff; stroke: #fff; }
+.cta-ico { width: 44px; height: 44px; border-radius: 12px; background: #0B315B; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; }
+.cta b { display: block; font-size: .98rem; color: var(--text); }
+.cta span { display: block; font-size: .8rem; color: #4D6580; margin-top: 2px; }
+.src-opt { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .8rem; background: #FAFCFF; margin-bottom: .2rem; }
+.src-opt b { display: block; font-size: .86rem; color: var(--text); }
+.src-opt span { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.st-key-card_dataset { border-color: rgba(32,169,154,.30); }

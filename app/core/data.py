@@ -79,10 +79,10 @@ def k_options(model: str) -> list[int]:
 
 def filter_reviews(df: pd.DataFrame, date_range=None, ratings=None) -> pd.DataFrame:
     out = df
-    if date_range and len(date_range) == 2 and all(date_range):
+    if date_range and len(date_range) == 2 and all(date_range) and "at" in out and out["at"].notna().any():
         a, b = pd.Timestamp(date_range[0]), pd.Timestamp(date_range[1]) + pd.Timedelta(days=1)
         out = out[(out["at"] >= a) & (out["at"] < b)]
-    if ratings:
+    if ratings and "score" in out and out["score"].notna().any():
         out = out[out["score"].isin(ratings)]
     return out
 
@@ -162,12 +162,14 @@ def cluster_summary(df: pd.DataFrame, model: str, k: int) -> pd.DataFrame:
     total = len(g)
     rows = []
     for c, sub in g.groupby(col):
-        sent = sub["sentiment"].value_counts(normalize=True)
+        has_sent = "sentiment" in sub and sub["sentiment"].notna().any()
+        sent = sub["sentiment"].value_counts(normalize=True) if has_sent else {}
+        pct = (lambda key: 100 * sent.get(key, 0)) if has_sent else (lambda key: np.nan)
         rows.append({
             "cluster": int(c), "nama": names.get(int(c), f"{c}"), "n": len(sub),
             "pct": 100 * len(sub) / total if total else 0,
-            "neg": 100 * sent.get("negatif", 0), "net": 100 * sent.get("netral", 0),
-            "pos": 100 * sent.get("positif", 0), "rating": sub["score"].mean(),
+            "neg": pct("negatif"), "net": pct("netral"), "pos": pct("positif"),
+            "rating": float(sub["score"].astype(float).mean()) if "score" in sub and sub["score"].notna().any() else np.nan,
             "npmi": float(tw.loc[c, "npmi"]) if c in tw.index else np.nan,
             "kata": tw.loc[c, "kata"] if c in tw.index else [],
         })

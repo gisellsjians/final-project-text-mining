@@ -36,6 +36,8 @@ def render(result: dict | None):
     if "error" in result:
         st.error(result["error"])
         return
+    if result.get("mode") != "single":
+        return
     model, k, df = result["model"], result["k"], result["df"]
     meta = C.MODEL_META[model]
     names, colors, unit = D.cluster_names(model, k), D.color_map(model, k), meta["unit"]
@@ -43,10 +45,7 @@ def render(result: dict | None):
         right = f'<span class="pill">{svg("sparkle", 14)}<span>{model} · {k} {unit.lower()} · {esc(result["source"])}</span></span>'
         card_header("Hasil Analisis Input", "Prediksi memakai model tersimpan (notebook 04), tanpa pelatihan ulang.",
                     icon="target", color=C.COLORS["teal"], right=right)
-        if result["mode"] == "single":
-            _single(result, df.iloc[0], names, colors, unit, model, k)
-        else:
-            _batch(df, names, colors, unit, model)
+        _single(result, df.iloc[0], names, colors, unit, model, k)
         if st.button("Hapus hasil", type="tertiary", key="btn_clear_result"):
             st.session_state.pop("result", None)
             st.rerun()
@@ -89,28 +88,56 @@ def _single(result, row, names, colors, unit, model, k):
             st.caption(f"Model memakai variasi {C.PREPRO_VARIANT} (sama dengan data latih).")
 
 
-def _batch(df, names, colors, unit, model):
-    ok = df[df["label"] >= 0]
-    summ = (ok.groupby("label").size().rename("n").reset_index().rename(columns={"label": "cluster"}))
-    summ["nama"] = summ["cluster"].map(names)
-    summ["pct"] = 100 * summ["n"] / max(len(ok), 1)
-    top = summ.sort_values("n", ascending=False).iloc[0] if len(summ) else None
-    html('<div class="mini-stats">' +
-         f'<div><span>Ulasan dianalisis</span><b>{fmt_int(len(df))}</b></div>'
-         f'<div><span>Berhasil dikelompokkan</span><b>{fmt_int(len(ok))}</b></div>'
-         f'<div><span>Kurang dari {C.MIN_TOKENS} token</span><b>{fmt_int((df["status"] == "Terlalu pendek").sum())}</b></div>'
-         f'<div><span>{unit} terbanyak</span><b>{esc(top["nama"]) if top is not None else "—"}</b></div></div>')
-    c1, c2 = st.columns([1, 1.5], gap="large")
-    with c1:
-        if len(summ):
-            charts.show(charts.hbar_distribution(summ, colors), key="batch_dist")
-    with c2:
-        view = df.copy()
-        st.dataframe(view, hide_index=True, width="stretch", height=330,
-                     column_config={"ulasan": st.column_config.TextColumn("Ulasan", width="large"),
-                                    "teks_bersih": st.column_config.TextColumn("Teks bersih", width="medium"),
-                                    "label": st.column_config.NumberColumn(unit, format="%d"),
-                                    "nama": st.column_config.TextColumn(f"Nama {unit.lower()}")})
-    st.download_button("Unduh hasil (CSV)", df.to_csv(index=False).encode("utf-8"),
-                       file_name=f"hasil_prediksi_{model.replace('-', '').lower()}.csv", mime="text/csv",
-                       key="dl_batch", icon=None)
+def dataset_export(ds: dict) -> pd.DataFrame:
+    """Tabel unduhan dataset aktif: teks, kolom opsional, dan label + nama dari keempat model."""
+    df = ds["df"]
+    cols = [c for c in ("content", "text_clean", "n_tokens", "score", "sentiment", "at") if c in df]
+    out = df[cols].copy()
+    for m in C.MODEL_META:
+        col = f"label_{m}"
+        if col in df:
+            names = D.cluster_names(m, D.final_k(m))
+            out[col] = df[col].astype(int)
+            out[f"nama_{m}"] = out[col].map(names)
+    return out
+
+
+def dataset_card(ds: dict | None, model: str):
+    """Kartu dataset aktif: sumber, alur penyaringan, tabel, unduh, hapus."""
+    if not ds:
+        return
+    from core import dataset as DS
+    f, df = ds["funnel"], ds["df"]
+    unit = C.MODEL_META[model]["unit"]
+    with card("dataset"):
+        right = f'<span class="pill">{svg("database", 14)}<span>{esc(ds["name"])}</span></span>'
+        card_header("Dataset Aktif", "Seluruh dashboard di bawah dihitung dari data ini.", icon="database",
+                    color=C.COLORS["teal"], right=right)
+        if ds["kind"] == "penelitian":
+            note(f"<b>{fmt_int(f['diunggah'])}</b> ulasan mentah → <b>{fmt_int(f['dianalisis'])}</b> ulasan dianalisis "
+                 f"(notebook 01–02). Label diambil dari hasil notebook 04 yang tersimpan.", "ok")
+        else:
+            dibuang = []
+            if ds.get("notebook_filter", True):
+                dibuang += [f"{fmt_int(f['duplikat'])} duplikat", f"{fmt_int(f['pendek'])} kurang dari {C.MIN_TOKENS} token"]
+            dibuang.append(f"{fmt_int(f['tidak_dikenal'])} tanpa kata dikenal")
+            if f.get("kosong"):
+                dibuang.append(f"{fmt_int(f['kosong'])} kosong")
+            alur = "alur notebook" if ds.get("notebook_filter", True) else "tanpa penyaringan notebook"
+            note(f"<b>{fmt_int(f['diunggah'])}</b> baris → <b>{fmt_int(f['dianalisis'])}</b> ulasan dianalisis ({alur}). "
+                 f"Dibuang: {', '.join(dibuang)}."
+                 + ("" if ds["has_rating"] else " Tidak ada kolom rating, jadi analisis sentimen tidak ditampilkan."),
+                 "ok")
+            with st.expander(f"Lihat tabel hasil ({fmt_int(len(df))} ulasan)"):
+                view = df[[c for c in ("content", "text_clean", "score", "at") if c in df] + [f"label_{model}"]].copy()
+                view[f"label_{model}"] = view[f"label_{model}"].map(D.cluster_names(model, D.final_k(model)))
+                st.dataframe(view.head(2000), hide_index=True, width="stretch", height=300,
+                             column_config={"content": st.column_config.TextColumn("Ulasan", width="large"),
+                                            "text_clean": st.column_config.TextColumn("Teks bersih"),
+                                            f"label_{model}": st.column_config.TextColumn(f"{unit} ({model})")})
+        c1, c2, _ = st.columns([1.2, 1, 2.2])
+        c1.download_button("Unduh hasil (CSV)", dataset_export(ds).to_csv(index=False).encode("utf-8"),
+                           file_name="hasil_dataset_bca_mobile.csv", mime="text/csv", key="dl_dataset", width="stretch")
+        if c2.button("Hapus dataset", type="tertiary", key="btn_clear_dataset"):
+            DS.clear()
+            st.rerun()

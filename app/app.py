@@ -47,7 +47,8 @@ def main():
     st.session_state.setdefault("set_proj", "PCA")
     st.session_state.setdefault("inp_show_steps", True)
     persist_widget_state(["ctl_type", "ctl_model", "ctl_k", "ctl_dates", "ctl_ratings",
-                          "set_sample", "set_marker", "set_proj", "inp_show_steps", "inp_text", "inp_src"])
+                          "set_sample", "set_marker", "set_proj", "inp_show_steps", "inp_text", "inp_src", "inp_nb_filter",
+                          "inp_n", "inp_seed"])
     init_state()
     sidebar.render()
     PAGES.get(st.session_state.get("page", "overview"), overview.render)()

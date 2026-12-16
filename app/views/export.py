@@ -65,10 +65,16 @@ def render():
             st.download_button("Unduh laporan HTML", html_report().encode("utf-8"), file_name="laporan_bca_mobile_analytics.html",
                                mime="text/html", key="dl_report", type="primary", width="stretch")
         with card("exp_pred"):
-            card_header("Hasil Prediksi Terakhir", "Dari kartu Input & Sumber Data.", icon="target", color=C.COLORS["orange"])
-            res = st.session_state.get("result")
+            card_header("Hasil Analisis Terakhir", "Dataset aktif dan prediksi dari kartu Input & Sumber Data.", icon="target", color=C.COLORS["orange"])
+            from components.results import dataset_export
+            from core import dataset as DS
+            ds, res = DS.get(), st.session_state.get("result")
+            if ds:
+                st.download_button(f"Unduh dataset aktif ({len(ds['df']):,} ulasan)".replace(",", "."),
+                                   dataset_export(ds).to_csv(index=False).encode("utf-8"),
+                                   file_name="hasil_dataset_bca_mobile.csv", mime="text/csv", key="dl_ds", width="stretch")
             if res and "df" in res:
-                st.download_button("Unduh hasil prediksi", res["df"].to_csv(index=False).encode("utf-8"),
+                st.download_button("Unduh prediksi ulasan tunggal", res["df"].to_csv(index=False).encode("utf-8"),
                                    file_name="hasil_prediksi.csv", mime="text/csv", key="dl_last", width="stretch")
-            else:
+            if not ds and not (res and "df" in res):
                 note("Belum ada analisis. Jalankan dari Dashboard Overview terlebih dahulu.")

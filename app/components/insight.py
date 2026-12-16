@@ -19,6 +19,20 @@ def build_insights(summary: pd.DataFrame, unit: str) -> list[str]:
         return [insight_item("info", "Belum ada data", "Tidak ada ulasan pada filter yang dipilih.", C.COLORS["muted"])]
     s = summary[summary["n"] >= 30] if (summary["n"] >= 30).any() else summary
     big = s.loc[s["pct"].idxmax()]
+    if s["neg"].isna().all():
+        # data tanpa rating: insight berbasis ukuran & koherensi saja
+        small = s.loc[s["pct"].idxmin()]
+        coh = s.loc[s["npmi"].idxmax()] if s["npmi"].notna().any() else big
+        return [
+            insight_item("bar", f"{unit} terbesar", f"<b>{esc(big['nama'])}</b> mencakup <b>{fmt_num(big['pct'], 1)}%</b> "
+                         f"ulasan ({fmt_int(big['n'])} ulasan).", C.COLORS["royal"]),
+            insight_item("layers", f"{unit} terkecil", f"<b>{esc(small['nama'])}</b> hanya <b>{fmt_num(small['pct'], 1)}%</b> "
+                         f"ulasan ({fmt_int(small['n'])} ulasan).", C.COLORS["teal"]),
+            insight_item("star", "Kata kunci paling koheren", f"<b>{esc(coh['nama'])}</b> memiliki NPMI tertinggi "
+                         f"(<b>{fmt_num(coh['npmi'])}</b>).", C.COLORS["purple"]),
+            insight_item("info", "Sentimen tidak tersedia", "Pilih kolom rating saat mengunggah untuk melihat "
+                         "isu paling negatif dan kekuatan aplikasi.", C.COLORS["muted"]),
+        ]
     neg = s.loc[s["neg"].idxmax()]
     pos = s.loc[s["pos"].idxmax()]
     items = [
@@ -36,11 +50,19 @@ def build_insights(summary: pd.DataFrame, unit: str) -> list[str]:
     return items
 
 
+def render_empty():
+    html(f'<div class="insight-panel"><div class="ins-head"><span class="ins-bulb">{svg("bulb", 22)}</span>'
+         f'<span>Insight Utama</span></div>'
+         + insight_item("info", "Menunggu data", "Insight dihitung otomatis setelah dataset dianalisis: klaster "
+                        "terbesar, isu paling negatif, dan kekuatan aplikasi.", C.COLORS["muted"])
+         + '<div class="ins-skel"><i></i><i></i><i></i></div></div>')
+
+
 def render(summary: pd.DataFrame, unit: str, footnote: str = ""):
     items = "".join(build_insights(summary, unit))
     icon = C.IMG / "app_icon_bca_mobile.png"
     promo = (f'<div class="ins-promo"><img src="{img_b64(str(icon))}" alt=""/><div><b>BCA mobile</b>'
-             f'<span>Insight dihitung otomatis dari data terfilter</span></div></div>') if icon.exists() else ""
+             f'<span>Insight dihitung otomatis dari dataset aktif</span></div></div>') if icon.exists() else ""
     foot = f'<div class="ins-foot">{footnote}</div>' if footnote else ""
     html(f'<div class="insight-panel"><div class="ins-head"><span class="ins-bulb">{svg("bulb", 22)}</span>'
          f'<span>Insight Utama</span></div>{items}{foot}{promo}</div>')

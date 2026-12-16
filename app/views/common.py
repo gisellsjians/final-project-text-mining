@@ -35,12 +35,25 @@ def scatter_card(df: pd.DataFrame, model: str, k: int, key: str, new_points=None
             method = st.segmented_control("Proyeksi", PROJ, key=f"proj_{key}", required=True,
                                           default=st.session_state.get("set_proj", "PCA"),
                                           label_visibility="collapsed", width="content")
-        proj = D.projection()
-        if proj.empty:
-            note("File proyeksi belum ada. Jalankan <code>python app/scripts/build_projection.py</code>.", "warn")
-            return
         col = D.label_column(model, k)
-        pts = proj.merge(df[["doc_id", col, "content"]], on="doc_id", how="inner").dropna(subset=[col])
+        if "pca_x" in df:
+            # data unggahan: koordinat PCA dihitung saat dataset dibuat (UMAP hanya dipra-hitung untuk data penelitian)
+            if method == "UMAP":
+                note("UMAP hanya tersedia untuk dataset penelitian (dipra-hitung). Data unggahan ditampilkan "
+                     "dengan PCA.", "info")
+                method = "PCA"
+            pts = df.loc[df["pca_x"].notna(), ["doc_id", col, "content", "pca_x", "pca_y"]].copy()
+            pts["umap_x"] = pts["umap_y"] = np.nan
+        else:
+            proj = D.projection()
+            if proj.empty:
+                note("File proyeksi belum ada. Jalankan <code>python app/scripts/build_projection.py</code>.", "warn")
+                return
+            pts = proj.merge(df[["doc_id", col, "content"]], on="doc_id", how="inner")
+        pts = pts.dropna(subset=[col])
+        if pts.empty:
+            note("Tidak ada ulasan untuk digambar pada filter ini.")
+            return
         n_max = int(st.session_state.get("set_sample", 4000))
         if len(pts) > n_max:
             pts = pts.sample(n_max, random_state=42)
@@ -57,6 +70,19 @@ def scatter_card(df: pd.DataFrame, model: str, k: int, key: str, new_points=None
         extra = "" if C.MODEL_META[model]["ruang_2d"] else f" Warna = topik dominan {model}; posisi tetap di ruang W2V_TFIDF."
         st.caption(f"Sampel {fmt_int(len(pts))} ulasan. Proyeksi 2D hanya ilustrasi: jarak di bidang 2D tidak "
                    f"mewakili jarak sebenarnya di 100 dimensi.{extra}")
+
+
+# ------------------------------------------------------------------ keadaan kosong
+def empty_card(key: str, title: str, subtitle: str, icon: str, color: str, height: int = 260,
+               message: str = "Belum ada data"):
+    """Kartu placeholder sebelum dataset dipilih (struktur sama dengan kartu aslinya)."""
+    from components.icons import svg
+    with card(f"empty_{key}"):
+        card_header(title, subtitle, icon=icon, color=color)
+        html(f'<div class="empty-box" style="min-height:{height}px">'
+             f'<span class="empty-ico" style="color:{color};background:{D.hex_alpha(color, .10)}">{svg(icon, 22)}</span>'
+             f'<b>{message}</b><span>Pilih sumber data di kartu <i>Input &amp; Sumber Data</i> lalu klik '
+             f'<i>Analisis Sekarang</i>.</span></div>')
 
 
 # ------------------------------------------------------------------ distribusi + legenda
@@ -108,9 +134,12 @@ def evaluation_card(summary: pd.DataFrame, model: str, k: int, key: str):
         if summary.empty:
             return
         rows = [{"k": f'<b>{r.cluster}</b> <span class="tbl-name">{esc(r.nama)}</span>',
-                 "n": fmt_int(r.n), "_n_raw": r.n, "neg": f"{r.neg:.0f}%", "_neg_raw": round(r.neg, 6),
+                 "n": fmt_int(r.n), "_n_raw": r.n, "neg": "—" if pd.isna(r.neg) else f"{r.neg:.0f}%",
+                 "_neg_raw": None if pd.isna(r.neg) else round(r.neg, 6),
                  "npmi": fmt_num(r.npmi, 2), "_npmi_raw": r.npmi} for r in summary.itertuples()]
-        hl = {"n": summary["n"].max(), "neg": round(summary["neg"].max(), 6), "npmi": summary["npmi"].max()}
+        hl = {"n": summary["n"].max(), "npmi": summary["npmi"].max()}
+        if summary["neg"].notna().any():
+            hl["neg"] = round(summary["neg"].max(), 6)
         html(html_table(rows, [("k", unit), ("n", "Ukuran"), ("neg", "% Neg"), ("npmi", "NPMI")],
                         highlight=hl, align={"n": "right", "neg": "right", "npmi": "right"},
                         row_dot={i: colors[r.cluster] for i, r in enumerate(summary.itertuples())}))

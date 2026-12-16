@@ -108,6 +108,30 @@ def predict(texts: list[str], model: str) -> tuple[pd.DataFrame, np.ndarray]:
     return out, scores
 
 
+@st.cache_resource(show_spinner=False)
+def vocabulary(model: str) -> frozenset:
+    """Kosakata vectorizer model (kata yang 'dikenal'); dipakai untuk menyaring ulasan seperti notebook 02/04."""
+    m = engine()["models"][model]
+    return frozenset(m["vectorizer"].get_feature_names_out())
+
+
+def labels_all(cleaned: list[str]) -> dict:
+    """Label dari keempat model untuk teks yang SUDAH dipraproses (satu kali praproses, empat model)."""
+    out = {}
+    for model in C.MODEL_META:
+        m = engine()["models"].get(model)
+        if not m or "error" in m:
+            continue
+        X = m["vectorizer"].transform(cleaned)
+        if model == "K-Means":
+            out[model] = m["model"].predict(X)
+        elif model == "AHC":
+            out[model] = np.asarray(X @ m["centroids"].T).argmax(1)
+        else:
+            out[model] = m["model"].transform(X).argmax(1)
+    return out
+
+
 def project_pca(texts_clean: list[str]):
     """Koordinat PCA (ruang W2V_TFIDF) untuk menandai ulasan baru di scatter plot."""
     e = engine()
