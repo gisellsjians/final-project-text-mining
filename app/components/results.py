@@ -62,12 +62,18 @@ def _single(result, row, names, colors, unit, model, k):
     if status == "Tidak dikenali":
         note("Tidak ada kata dalam ulasan ini yang dikenal kosakata model (setelah praproses), sehingga ulasan "
              "tidak dapat dikelompokkan. Coba tulis ulasan yang lebih spesifik.", "warn")
+    elif status == "Tidak cocok":
+        reason = row.get("alasan", "")
+        note(f"<b>Ulasan tidak cocok dengan {unit.lower()} mana pun.</b> Kecocokannya lebih lemah daripada 95% "
+             f"ulasan BCA Mobile di data penelitian ({esc(reason)}), jadi ulasan ini tidak diberi label. "
+             f"Coba tulis ulasan tentang pengalaman memakai aplikasi BCA Mobile.", "warn")
     col = colors.get(lab, C.COLORS["gray"])
     c1, c2, c3 = st.columns([1.05, 1.1, 1.15], gap="large")
     with c1:
         status_html = {"OK": chip("Valid", C.COLORS["green"]),
                        "Terlalu pendek": chip(f"< {C.MIN_TOKENS} token · kurang andal", C.COLORS["orange"]),
-                       "Tidak dikenali": chip("Tidak dikenali", C.COLORS["red"])}[status]
+                       "Tidak dikenali": chip("Tidak dikenali", C.COLORS["red"]),
+                       "Tidak cocok": chip("Tidak cocok", C.COLORS["red"])}[status]
         if lab >= 0:
             html(f'<div class="res-badge" style="--c:{col}"><div class="rb-k">{unit} {lab}</div>'
                  f'<div class="rb-name">{esc(names.get(lab, "—"))}</div></div>')
@@ -79,6 +85,10 @@ def _single(result, row, names, colors, unit, model, k):
         html(f'<div class="mini-label">{P.score_label(model)}</div>')
         if lab >= 0:
             charts.show(charts.score_bars(result["scores"][0], names, colors, model, unit), key="score_bars")
+        elif status == "Tidak cocok":
+            with st.expander(f"Lihat kandidat terdekat (tidak dipakai sebagai label)"):
+                st.caption(f"Kandidat terdekat: {row.get('kandidat_terdekat', '—')}")
+                charts.show(charts.score_bars(result["scores"][0], names, colors, model, unit), key="score_bars_weak")
     with c3:
         if lab >= 0:
             tw = D.top_words(model, k)

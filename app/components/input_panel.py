@@ -96,7 +96,7 @@ def _run_dataset(texts, name, ratings=None, dates=None, n_uploaded=None, noteboo
     """Banyak ulasan -> dataset aktif dashboard (keempat model sekaligus)."""
     bad = [m for m in C.MODEL_META if P.model_status(m)]
     if bad:
-        st.error(f"Model berikut tidak bisa dimuat: {', '.join(bad)}. Cek menu Pengaturan.")
+        st.error(f"Model berikut tidak bisa dimuat: {', '.join(bad)}. Pastikan folder models/ dan paket di requirements.txt lengkap.")
         return
     with st.spinner(f"Memproses {len(texts):,} ulasan (praproses + 4 model)…".replace(",", ".")):
         DS.build(texts, name, ratings=ratings, dates=dates, n_uploaded=n_uploaded, notebook_filter=notebook_filter)

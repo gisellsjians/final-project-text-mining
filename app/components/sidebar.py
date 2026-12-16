@@ -1,4 +1,4 @@
-"""Sidebar navy: logo, nama produk, navigasi (session_state), pengaturan, export, ilustrasi, footer."""
+"""Sidebar navy: logo, nama produk, navigasi (session_state), export, elemen dekoratif, footer."""
 import streamlit as st
 
 from components.icons import mask_url
@@ -13,7 +13,6 @@ NAV_ANALISIS = [
     ("eksplorasi", "Eksplorasi Ulasan", "search"),
 ]
 NAV_LAINNYA = [
-    ("pengaturan", "Pengaturan", "sliders"),
     ("export", "Export Laporan", "download"),
 ]
 ALL_PAGES = {k: (label, ic) for k, label, ic in NAV_ANALISIS + NAV_LAINNYA}
@@ -25,7 +24,7 @@ def _go(page: str):
 
 def _icon_css() -> str:
     rules = []
-    for key, icon in (("export", "download"), ("pengaturan", "sliders")):
+    for key, icon in (("export", "download"),):
         m = mask_url(icon)
         rules.append(f"section[data-testid='stSidebar'] .st-key-nav_{key} button::before"
                      f"{{-webkit-mask-image:{m};mask-image:{m};}}")
@@ -62,9 +61,6 @@ def render():
         logo = C.IMG / "logo_bca_white.png"
         logo_html = f'<img src="{img_b64(str(logo))}" alt="BCA" class="sb-logo"/>' if logo.exists() else ""
         html(f'<div class="sb-brand">{logo_html}<div class="sb-product">BCA Mobile<br/>Analytics</div></div>')
-
-        html('<div class="sb-label-row"><span class="sb-label">PENGATURAN</span></div>')
-        _nav_button("pengaturan", "Pengaturan")
 
         html('<div class="sb-label-row"><span class="sb-label">ANALISIS</span>'
              '<span class="sb-help" title="Pilih halaman analisis yang ingin ditampilkan">?</span></div>')

@@ -23,7 +23,7 @@ st.set_page_config(
 
 from components import footer, sidebar  # noqa: E402
 from components.control_panel import init_state, persist_widget_state  # noqa: E402
-from views import clustering, evaluation, explorer, export, overview, settings, topic_modeling  # noqa: E402
+from views import clustering, evaluation, explorer, export, overview, topic_modeling  # noqa: E402
 
 PAGES = {
     "overview": overview.render,
@@ -31,7 +31,6 @@ PAGES = {
     "topic": topic_modeling.render,
     "evaluasi": evaluation.render,
     "eksplorasi": explorer.render,
-    "pengaturan": settings.render,
     "export": export.render,
 }
 

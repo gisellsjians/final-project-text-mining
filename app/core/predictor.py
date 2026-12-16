@@ -100,12 +100,76 @@ def predict(texts: list[str], model: str) -> tuple[pd.DataFrame, np.ndarray]:
             status.append("Terlalu pendek")
         else:
             status.append("OK")
-    lab = [int(l) if s != "Tidak dikenali" else -1 for l, s in zip(labels, status)]
+    # --- penjaga relevansi: ulasan yang terlalu jauh dari ulasan BCA Mobile tidak diberi label
+    alasan = [""] * len(texts)
+    th = relevance_thresholds()
+    if th:
+        km = engine()["models"]["K-Means"]
+        dist = km["model"].transform(km["vectorizer"].transform(cleaned)).min(1)
+        vocab_km = vocabulary("K-Means")
+        ratio = [sum(w in vocab_km for w in c.split()) / max(len(c.split()), 1) for c in cleaned]
+        kind, own_th = th["own"][model]
+        best = scores.min(1) if kind == "min" else scores.max(1)
+        unit = C.MODEL_META[model]["unit"].lower()
+        for i in range(len(texts)):
+            if status[i] == "Tidak dikenali":
+                continue
+            why = []
+            if dist[i] > th["km_dist"]:
+                why.append("isi ulasan jauh dari semua tema ulasan BCA Mobile")
+            if ratio[i] < th["ratio"]:
+                why.append("kurang dari separuh katanya dikenal model")
+            if (best[i] > own_th) if kind == "min" else (best[i] < own_th):
+                why.append(f"skor {model} sangat lemah untuk semua {unit}")
+            if why:
+                status[i], alasan[i] = "Tidak cocok", "; ".join(why)
+
+    lab = [int(l) if s in ("OK", "Terlalu pendek") else -1 for l, s in zip(labels, status)]
     out = pd.DataFrame({
         "ulasan": texts, "teks_bersih": cleaned, "jumlah_token": n_tok, "token_dikenal": n_known,
         "label": lab, "nama": [names.get(l, "—") if l >= 0 else "—" for l in lab], "status": status,
+        "kandidat_terdekat": [names.get(int(l), "—") for l in labels], "alasan": alasan,
     })
     return out, scores
+
+
+@st.cache_resource(show_spinner=False)
+def relevance_thresholds() -> dict:
+    """Ambang kecocokan, dikalibrasi dari 15.149 ulasan penelitian (tanpa angka karangan):
+    - km_dist : persentil 95 jarak ke pusat klaster K-Means terdekat (ruang W2V_TFIDF) -> penjaga relevansi bersama
+    - ratio   : persentil 1 porsi kata yang dikenal kosakata
+    - own     : skor bawaan tiap model pada persentil 99/1 (sangat lemah)
+    Akibatnya sekitar 5% ulasan asli yang paling ambigu juga ditandai 'Tidak cocok'."""
+    e = engine()
+    if any(m not in e["models"] or "error" in e["models"][m] for m in C.MODEL_META):
+        return {}
+    d = D.reviews()
+    txt = d["text_clean"].tolist()
+    km = e["models"]["K-Means"]
+    Xw = km["vectorizer"].transform(txt)
+    dist = km["model"].transform(Xw).min(1)
+    cos = np.asarray(Xw @ e["models"]["AHC"]["centroids"].T).max(1)
+    vocab_km = vocabulary("K-Means")
+    ratio = np.array([sum(w in vocab_km for w in c.split()) / max(len(c.split()), 1) for c in txt])
+
+    def top_share(model: str) -> np.ndarray:
+        dt = D.read_result(f"doc_topic_{model.lower()}")
+        if dt.empty:
+            m = e["models"][model]
+            W = m["model"].transform(m["vectorizer"].transform(txt))
+        else:
+            W = dt.drop(columns=["doc_id"]).values
+        s = W.sum(1, keepdims=True)
+        return np.divide(W, s, out=np.zeros_like(W, dtype=float), where=s > 0).max(1)
+
+    return {
+        "km_dist": float(np.percentile(dist, 95)),
+        "ratio": float(np.percentile(ratio, 1)),
+        "own": {"K-Means": ("min", float(np.percentile(dist, 99))),
+                "AHC": ("max", float(np.percentile(cos, 1))),
+                "NMF": ("max", float(np.percentile(top_share("NMF"), 1))),
+                "LDA": ("max", float(np.percentile(top_share("LDA"), 1)))},
+    }
 
 
 @st.cache_resource(show_spinner=False)
