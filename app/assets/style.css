@@ -425,8 +425,8 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: var(--blue) !importa
 .cta { display: flex; align-items: center; gap: .85rem; }
 .cta-ico .ico, .cta-ico svg { color: #fff; stroke: #fff; }
 .cta-ico { width: 44px; height: 44px; border-radius: 12px; background: #F2A65A; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; }
-.cta b { display: block; font-size: .98rem; color: var(--text); }
-.cta span { display: block; font-size: .8rem; color: #4D6580; margin-top: 2px; }
+.cta > div > b { display: block; font-size: .98rem; color: var(--text); }
+.cta > div > span { display: block; font-size: .8rem; color: #4D6580; margin-top: 2px; }
 .src-opt { border: 1px solid var(--border); border-radius: 12px; padding: .7rem .8rem; background: #FAFCFF; margin-bottom: .2rem; }
 .src-opt b { display: block; font-size: .86rem; color: var(--text); }
 .src-opt span { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
